@@ -1,0 +1,64 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import PostDate from '@/components/PostDate.astro';
+import { defaultLang, useText } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { postPath, tagPath } from '@/lib/paths';
+import { getPosts, groupByTag, type Post } from '@/lib/posts';
+
+const lang = defaultLang;
+const t = useText(lang);
+const posts = await getPosts(lang);
+const tags = groupByTag(posts);
+
+const years = new Map<string, Post[]>();
+for (const post of posts) {
+  const year = post.data.publishedAt?.getUTCFullYear().toString() ?? t.undated;
+  years.set(year, [...(years.get(year) ?? []), post]);
+}
+---
+
+<BaseLayout title={t.archive} description={t.archiveDescription} lang={lang}>
+  <PageHeader title={t.archive} description={t.archiveDescription} />
+  {posts.length === 0 && <p class="text-muted-foreground">{t.noArticles}</p>}
+  {[...years].map(([year, yearPosts]) => (
+    <section class="mb-10">
+      <h2 class="mb-3 text-2xl font-bold tracking-tight">{year}</h2>
+      <ul class="divide-border border-border divide-y border-y">
+        {yearPosts.map((post) => (
+          <li class="flex flex-col gap-x-6 py-3 sm:flex-row sm:items-baseline">
+            <span class="text-muted-foreground w-44 shrink-0 text-sm">
+              <PostDate date={post.data.publishedAt} lang={lang} />
+            </span>
+            <a
+              href={postPath(post.data.slug)}
+              class="font-medium underline-offset-4 hover:underline"
+            >
+              {post.data.title}
+            </a>
+            <span class="text-muted-foreground text-sm sm:ml-auto">
+              {t.categories[post.data.category].label}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  {tags.length > 0 && (
+    <section>
+      <h2 class="mb-3 text-2xl font-bold tracking-tight">{t.tags}</h2>
+      <ul class="flex flex-wrap gap-2 text-sm">
+        {tags.map((tag) => (
+          <li>
+            <a
+              href={tagPath(tag.label)}
+              class="bg-muted inline-block rounded-full px-3 py-1.5 hover:underline"
+            >
+              {tag.label} ({tag.posts.length})
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+import { useText, type Lang } from '@/i18n/ui';
+import { withBase } from '@/lib/paths';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useText(Astro.props.lang);
+const items = [
+  { href: withBase('archive/'), label: t.archive },
+  { href: withBase('imprint/'), label: t.imprint },
+  { href: withBase('privacy/'), label: t.privacy },
+];
+---
+
+<footer class="border-border mt-20 border-t py-8">
+  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 text-sm sm:flex-row">
+    <a href="/" aria-label={t.openApp} class="text-base">
+      <Wordmark />
+    </a>
+    <nav
+      aria-label={t.footerNav}
+      class="text-muted-foreground flex flex-wrap gap-x-4"
+    >
+      {items.map(({ href, label }) => (
+        <a href={href} class="hover:text-foreground py-1.5 transition-colors">
+          {label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</footer>

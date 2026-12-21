@@ -1,0 +1,12 @@
+---
+import { useText, type Lang } from '@/i18n/ui';
+
+interface Props {
+  author: string;
+  lang: Lang;
+}
+
+const { author, lang } = Astro.props;
+---
+
+<p class="text-muted-foreground text-sm">{useText(lang).aiNotice(author)}</p>

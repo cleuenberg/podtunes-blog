@@ -1,0 +1,25 @@
+---
+import { useText, type Lang } from '@/i18n/ui';
+import type { Post } from '@/lib/posts';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  posts: Post[];
+  lang: Lang;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { posts, lang, headingLevel } = Astro.props;
+---
+
+{posts.length > 0 ? (
+  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {posts.map((post) => (
+      <li>
+        <PostCard post={post} headingLevel={headingLevel} />
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="text-muted-foreground">{useText(lang).noArticles}</p>
+)}

@@ -1,0 +1,31 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import PostGrid from '@/components/PostGrid.astro';
+import { defaultLang, useText } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPosts, groupByTag, type TagGroup } from '@/lib/posts';
+
+export async function getStaticPaths() {
+  return groupByTag(await getPosts()).map((group) => ({
+    params: { tag: group.slug },
+    props: { group },
+  }));
+}
+
+interface Props {
+  group: TagGroup;
+}
+
+const { group } = Astro.props;
+const lang = defaultLang;
+const t = useText(lang);
+---
+
+<BaseLayout
+  title={`${t.tag}: ${group.label}`}
+  description={t.tagDescription(group.label)}
+  lang={lang}
+>
+  <PageHeader eyebrow={t.tag} title={group.label} />
+  <PostGrid posts={group.posts} lang={lang} />
+</BaseLayout>

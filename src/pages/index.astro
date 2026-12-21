@@ -1,19 +1,38 @@
 ---
+import PostCard from '@/components/PostCard.astro';
+import PostGrid from '@/components/PostGrid.astro';
+import { defaultLang, useText } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { withBase } from '@/lib/paths';
+import { getPosts } from '@/lib/posts';
+
+const lang = defaultLang;
+const t = useText(lang);
+const [featured, ...rest] = await getPosts(lang);
+const latest = rest.slice(0, 9);
 ---
 
-<BaseLayout
-  title="podtunes blog"
-  description="Stories, guides and data from the world of Value4Value music."
->
-  <main class="mx-auto max-w-2xl px-6 py-24">
-    <div class="bg-brand-gradient mb-8 h-1 w-24 rounded-full"></div>
-    <h1 class="text-4xl">
-      <a href={withBase()}>
-        <span class="font-bold">pod</span>tunes blog
-      </a>
-    </h1>
-    <p class="text-muted-foreground mt-4">Coming soon.</p>
-  </main>
+<BaseLayout description={t.blogDescription} lang={lang}>
+  <h1 class="sr-only">{t.blogTitle}</h1>
+  {featured ? (
+    <section aria-label={t.featured}>
+      <PostCard post={featured} featured />
+    </section>
+  ) : (
+    <p class="text-muted-foreground">{t.noArticles}</p>
+  )}
+  {latest.length > 0 && (
+    <section class="mt-14">
+      <div class="mb-6 flex items-baseline justify-between gap-4">
+        <h2 class="text-2xl font-bold tracking-tight">{t.latest}</h2>
+        <a
+          href={withBase('archive/')}
+          class="text-link py-1 text-sm underline-offset-4 hover:underline"
+        >
+          {t.allArticles}
+        </a>
+      </div>
+      <PostGrid posts={latest} lang={lang} headingLevel="h3" />
+    </section>
+  )}
 </BaseLayout>

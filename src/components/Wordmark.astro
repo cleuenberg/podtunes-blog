@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import signet from '@/assets/podtunes-signet.png';
+---
+
+<span class="inline-flex items-center gap-2 leading-none">
+  <Image
+    src={signet}
+    alt=""
+    width={24}
+    densities={[1, 2, 3]}
+    loading="eager"
+    class="h-[1.35em] w-auto shrink-0"
+  />
+  <span>
+    <span class="font-bold">pod</span>
+    <span class="font-normal">tunes</span>
+  </span>
+</span>

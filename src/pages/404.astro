@@ -1,0 +1,19 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import { defaultLang, useText } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { withBase } from '@/lib/paths';
+
+const t = useText(defaultLang);
+---
+
+<BaseLayout title={t.notFoundTitle} description={t.notFoundText}>
+  <PageHeader
+    eyebrow="404"
+    title={t.notFoundTitle}
+    description={t.notFoundText}
+  />
+  <a href={withBase()} class="text-link underline">
+    {t.backToBlog}
+  </a>
+</BaseLayout>

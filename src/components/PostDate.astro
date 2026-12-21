@@ -1,0 +1,20 @@
+---
+import { useText, type Lang } from '@/i18n/ui';
+
+interface Props {
+  date?: Date;
+  lang: Lang;
+}
+
+const { date, lang } = Astro.props;
+const format = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+---
+
+{date ? (
+  <time datetime={date.toISOString().slice(0, 10)}>{format.format(date)}</time>
+) : (
+  <span>{useText(lang).undated}</span>
+)}
