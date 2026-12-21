@@ -1,6 +1,9 @@
 ---
 import { render } from 'astro:content';
+import Album from '@/components/Album.astro';
+import ArtistCard from '@/components/ArtistCard.astro';
 import Callout from '@/components/Callout.astro';
+import Track from '@/components/Track.astro';
 import PostLayout from '@/layouts/PostLayout.astro';
 import { getPosts, type Post } from '@/lib/posts';
 
@@ -20,7 +23,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 // Usable in every article without an import; the editor offers the same set.
-const components = { Callout };
+const components = { Album, ArtistCard, Callout, Track };
 ---
 
 <PostLayout post={post}>

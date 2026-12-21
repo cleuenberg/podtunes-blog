@@ -1,5 +1,5 @@
 import { collection, config, fields } from '@keystatic/core';
-import { wrapper } from '@keystatic/core/content-components';
+import { block, wrapper } from '@keystatic/core/content-components';
 import { categories } from './src/lib/categories';
 import { reservedSlugs } from './src/lib/reserved-slugs';
 
@@ -146,6 +146,65 @@ export default config({
           label: 'Text',
           options: { heading: [2, 3, 4], image: images },
           components: {
+            Track: block({
+              label: 'Track',
+              description: 'Track from the Podcast Index with player',
+              schema: {
+                feedGuid: fields.text({
+                  label: 'Feed GUID',
+                  description: 'podcast:guid of the album or single',
+                  validation: { isRequired: true },
+                }),
+                itemGuid: fields.text({
+                  label: 'Item GUID',
+                  description: 'Leave empty for the first track',
+                }),
+                title: fields.text({
+                  label: 'Fallback title',
+                  description: 'Shown if the feed cannot be loaded',
+                }),
+              },
+            }),
+            Album: block({
+              label: 'Album',
+              description: 'Album from the Podcast Index with track list',
+              schema: {
+                feedGuid: fields.text({
+                  label: 'Feed GUID',
+                  description: 'podcast:guid of the album',
+                  validation: { isRequired: true },
+                }),
+                title: fields.text({
+                  label: 'Fallback title',
+                  description: 'Shown if the feed cannot be loaded',
+                }),
+              },
+            }),
+            ArtistCard: block({
+              label: 'Artist card',
+              description: 'Artist with picture and links',
+              schema: {
+                name: fields.text({
+                  label: 'Name',
+                  validation: { isRequired: true },
+                }),
+                feedGuid: fields.text({
+                  label: 'Feed GUID of a release',
+                  description:
+                    "Provides the picture from the artist's publisher feed, or the cover",
+                }),
+                image: fields.url({
+                  label: 'Image URL',
+                  description: 'Overrides the automatic picture',
+                }),
+                website: fields.url({ label: 'Website' }),
+                npub: fields.text({ label: 'Nostr npub' }),
+                podtunesId: fields.text({
+                  label: 'podtunes artist ID',
+                  description: 'From the address podtunes.app/artists/<id>',
+                }),
+              },
+            }),
             Callout: wrapper({
               label: 'Callout',
               description: 'Highlighted box for a tip, note or disclosure',

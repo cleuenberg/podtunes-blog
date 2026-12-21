@@ -1,0 +1,65 @@
+---
+import { defaultLang, useText, type Lang } from '@/i18n/ui';
+import { getPublisherOfRelease, getRelease } from '@/lib/music';
+import { artistLink } from '@/lib/podtunes-links';
+import Cover from './music/Cover.astro';
+
+interface Props {
+  name: string;
+  /** Image URL, downloaded at build time. Overrides the automatic image. */
+  image?: string;
+  /**
+   * A release of the artist. The picture comes from the artist's publisher
+   * feed it links to, otherwise the release cover is used.
+   */
+  feedGuid?: string;
+  website?: string;
+  npub?: string;
+  /** ID from the artist's page in podtunes: podtunes.app/artists/<id> */
+  podtunesId?: string;
+  lang?: Lang;
+}
+
+const {
+  name,
+  feedGuid,
+  website,
+  npub,
+  podtunesId,
+  lang = defaultLang,
+} = Astro.props;
+const image =
+  Astro.props.image ??
+  (feedGuid
+    ? ((await getPublisherOfRelease(feedGuid))?.image ??
+      (await getRelease(feedGuid))?.image)
+    : undefined);
+const t = useText(lang);
+const links = [
+  podtunesId && {
+    href: artistLink(podtunesId, Astro.params.slug),
+    label: t.music.artistInApp,
+  },
+  website && { href: website, label: t.music.website },
+  npub && { href: `https://njump.me/${npub}`, label: t.music.nostr },
+].filter((link) => !!link);
+---
+
+<aside class="not-prose bg-card border-border my-8 flex items-center gap-4 rounded-xl border p-4">
+  <Cover src={image} size={80} round class="size-16 sm:size-20" />
+  <div class="min-w-0">
+    <p class="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+      {t.music.artist}
+    </p>
+    <p class="text-lg font-semibold">{name}</p>
+    {links.length > 0 && (
+      <p class="mt-1 flex flex-wrap gap-x-4 text-sm">
+        {links.map((link) => (
+          <a href={link.href} class="text-link py-1 underline">
+            {link.label}
+          </a>
+        ))}
+      </p>
+    )}
+  </div>
+</aside>
