@@ -1,0 +1,68 @@
+---
+import { defaultLang, useText, type Lang } from '@/i18n/ui';
+import { formatDuration, getRelease } from '@/lib/music';
+import { appLink } from '@/lib/podtunes-links';
+import AppLinks from './music/AppLinks.astro';
+import Cover from './music/Cover.astro';
+import Fallback from './music/Fallback.astro';
+import PlayButton from './music/PlayButton.astro';
+
+interface Props {
+  feedGuid: string;
+  /** Shown if the feed cannot be loaded. */
+  title?: string;
+  lang?: Lang;
+}
+
+const { feedGuid, title, lang = defaultLang } = Astro.props;
+const t = useText(lang);
+const release = await getRelease(feedGuid);
+const href = await appLink({ feedGuid, campaign: Astro.params.slug });
+---
+
+{release ? (
+  <figure class="not-prose bg-card border-border my-8 rounded-xl border p-4">
+    <figcaption class="flex gap-4">
+      <Cover src={release.image} size={128} class="size-24 sm:size-32" />
+      <div class="min-w-0 flex-1">
+        <p class="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+          {t.music.album}
+        </p>
+        <p class="font-semibold text-balance">{release.title}</p>
+        <p class="text-muted-foreground text-sm">
+          {[release.artist, t.music.trackCount(release.tracks.length)]
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
+        <AppLinks href={href} boost={release.hasValue} lang={lang} />
+      </div>
+    </figcaption>
+    {release.tracks.length > 0 && (
+      <ol class="divide-border border-border mt-4 divide-y border-t">
+        {release.tracks.map((track, index) => (
+          <li class="flex items-center gap-3 py-2">
+            {track.audioUrl ? (
+              <PlayButton
+                src={track.audioUrl}
+                title={track.title}
+                lang={lang}
+                size="sm"
+              />
+            ) : (
+              <span class="size-8 shrink-0" />
+            )}
+            <span class="text-muted-foreground w-5 text-right text-sm tabular-nums">
+              {index + 1}
+            </span>
+            <span class="min-w-0 flex-1 truncate">{track.title}</span>
+            <span class="text-muted-foreground text-sm tabular-nums">
+              {formatDuration(track.duration)}
+            </span>
+          </li>
+        ))}
+      </ol>
+    )}
+  </figure>
+) : (
+  <Fallback title={title} href={href} lang={lang} />
+)}

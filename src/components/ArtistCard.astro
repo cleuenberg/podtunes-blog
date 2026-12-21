@@ -1,0 +1,53 @@
+---
+import { defaultLang, useText, type Lang } from '@/i18n/ui';
+import { artistLink } from '@/lib/podtunes-links';
+import Cover from './music/Cover.astro';
+
+interface Props {
+  name: string;
+  /** Image URL, downloaded at build time. */
+  image?: string;
+  website?: string;
+  npub?: string;
+  /** ID from the artist's page in podtunes: podtunes.app/artists/<id> */
+  podtunesId?: string;
+  lang?: Lang;
+}
+
+const {
+  name,
+  image,
+  website,
+  npub,
+  podtunesId,
+  lang = defaultLang,
+} = Astro.props;
+const t = useText(lang);
+const links = [
+  podtunesId && {
+    href: artistLink(podtunesId, Astro.params.slug),
+    label: t.music.artistInApp,
+  },
+  website && { href: website, label: t.music.website },
+  npub && { href: `https://njump.me/${npub}`, label: t.music.nostr },
+].filter((link) => !!link);
+---
+
+<aside class="not-prose bg-card border-border my-8 flex items-center gap-4 rounded-xl border p-4">
+  <Cover src={image} size={80} class="size-16 rounded-full sm:size-20" />
+  <div class="min-w-0">
+    <p class="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+      {t.music.artist}
+    </p>
+    <p class="text-lg font-semibold">{name}</p>
+    {links.length > 0 && (
+      <p class="mt-1 flex flex-wrap gap-x-4 text-sm">
+        {links.map((link) => (
+          <a href={link.href} class="text-link py-1 underline">
+            {link.label}
+          </a>
+        ))}
+      </p>
+    )}
+  </div>
+</aside>

@@ -22,6 +22,22 @@ pnpm dev
    weitere Box ein (Eigenheit von Keystatic).
 3. **Create** oder **Save** speichert die Datei. Das Pfeil-Symbol oben rechts öffnet die Vorschau.
 
+## Musik einbinden
+
+Über den **+**-Knopf gibt es drei Bausteine:
+
+- **Track:** ein Song mit Player. Feed-GUID ist die `podcast:guid` des Albums oder der Single,
+  Item-GUID die `guid` des Songs. Ohne Item-GUID erscheint der erste Song.
+- **Album:** Cover und Trackliste mit Player.
+- **Artist card:** Name, Bild und Links. Die podtunes-ID steht in der Adresse der Künstlerseite:
+  `podtunes.app/artists/<id>`.
+
+GUIDs findest du auf podcastindex.org oder im Feed. „Open in podtunes“ und „Boost“ führen auf die
+passende Seite der App. Für echte Daten braucht der Build `PODCAST_INDEX_KEY` und
+`PODCAST_INDEX_SECRET` in der `.env`. Ohne sie und bei unbekannten Feeds erscheint eine einfache
+Karte mit Link, und der Build meldet eine Warnung. Ein Beispiel steht in
+`src/content/posts/music-embeds-example.mdx`.
+
 ## Status
 
 | Status    | Lokal und in Cloudflare-Previews | Live-Blog |

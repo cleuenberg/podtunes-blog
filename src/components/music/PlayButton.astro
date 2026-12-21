@@ -1,0 +1,88 @@
+---
+import { useText, type Lang } from '@/i18n/ui';
+
+interface Props {
+  src: string;
+  title: string;
+  lang: Lang;
+  size?: 'sm' | 'lg';
+}
+
+const { src, title, lang, size = 'lg' } = Astro.props;
+const t = useText(lang);
+---
+
+<button
+  type="button"
+  data-play={src}
+  data-label-play={t.music.play(title)}
+  data-label-pause={t.music.pause(title)}
+  aria-label={t.music.play(title)}
+  aria-pressed="false"
+  class:list={[
+    'group/play bg-brand-gradient inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-white shadow',
+    size === 'lg' ? 'size-11' : 'size-8',
+  ]}
+>
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    class:list={[
+      'group-aria-pressed/play:hidden',
+      size === 'lg' ? 'ml-0.5 size-5' : 'ml-0.5 size-4',
+    ]}
+  >
+    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path>
+  </svg>
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    class:list={[
+      'hidden group-aria-pressed/play:block',
+      size === 'lg' ? 'size-5' : 'size-4',
+    ]}
+  >
+    <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+    <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+  </svg>
+</button>
+
+<script>
+  // One shared audio element for the whole page. Audio only loads on click.
+  let audio: HTMLAudioElement | undefined;
+  let current: HTMLButtonElement | undefined;
+
+  function show(button: HTMLButtonElement | undefined, playing: boolean) {
+    if (!button) return;
+    button.setAttribute('aria-pressed', String(playing));
+    button.setAttribute(
+      'aria-label',
+      (playing ? button.dataset.labelPause : button.dataset.labelPlay) ?? '',
+    );
+  }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    'button[data-play]',
+  )) {
+    button.addEventListener('click', () => {
+      if (!audio) {
+        audio = new Audio();
+        audio.preload = 'none';
+        audio.addEventListener('play', () => show(current, true));
+        audio.addEventListener('pause', () => show(current, false));
+        audio.addEventListener('ended', () => show(current, false));
+      }
+      if (current === button) {
+        if (audio.paused) void audio.play();
+        else audio.pause();
+        return;
+      }
+      show(current, false);
+      current = button;
+      audio.src = button.dataset.play ?? '';
+      audio.play().catch(() => show(button, false));
+    });
+  }
+</script>

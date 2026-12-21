@@ -16,6 +16,8 @@ export default defineConfig({
     defaultLocale: 'en',
     routing: { prefixDefaultLocale: false },
   },
+  // Music covers come from any host and are downloaded at build time.
+  image: { remotePatterns: [{ protocol: 'https' }, { protocol: 'http' }] },
   integrations: [mdx(), localEditor()],
   vite: {
     plugins: [tailwindcss()],

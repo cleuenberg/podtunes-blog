@@ -1,0 +1,49 @@
+---
+import { getImage } from 'astro:assets';
+import { warnOnce } from '@/lib/podcast-index';
+
+interface Props {
+  src?: string;
+  size: number;
+  class?: string;
+}
+
+const { src, size, class: className } = Astro.props;
+
+// Covers are downloaded and optimised at build time, so visitors never load
+// images from third-party servers.
+let image: Awaited<ReturnType<typeof getImage>> | undefined;
+if (src) {
+  try {
+    image = await getImage({
+      src,
+      inferSize: true,
+      width: size,
+      height: size,
+      fit: 'cover',
+      densities: [1, 2],
+      format: 'webp',
+    });
+  } catch (error) {
+    warnOnce(`Cover ${src} could not be loaded (${(error as Error).message}).`);
+  }
+}
+---
+
+{image ? (
+  <img
+    src={image.src}
+    srcset={image.srcSet.attribute}
+    width={size}
+    height={size}
+    alt=""
+    loading="lazy"
+    decoding="async"
+    class:list={['bg-muted shrink-0 rounded-md object-cover', className]}
+  />
+) : (
+  <div
+    class:list={['bg-brand-gradient shrink-0 rounded-md', className]}
+    style={`width:${size}px;height:${size}px`}
+  />
+)}

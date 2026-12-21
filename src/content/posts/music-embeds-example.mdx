@@ -1,0 +1,28 @@
+---
+title: 'Example: music embeds'
+description: 'Shows the Track, Album and ArtistCard components with real feeds from the Podcast Index, and one invalid feed.'
+status: draft
+publishedAt: 2026-12-21
+category: inside
+tags:
+  - Dummy
+---
+This draft shows the music components. It stays a draft and never goes live.
+
+A single track, chosen by feed and item GUID:
+
+<Track feedGuid="c75ecbc8-b61c-42f9-a178-5cb4f3419171" itemGuid="f0c37e23-ab1a-470c-b0bd-11716d0eeb3e" title="Under the Ice – Sara Jade" />
+
+<Track feedGuid="9c2c6cf7-fc81-5281-8232-310411b8ca5d" itemGuid="ebabb91a-27fb-4d75-bec9-7ce7e4d6e5b1" title="Rock The Halls – Jon Ross" />
+
+A whole album:
+
+<Album feedGuid="028e9f67-e0fc-558f-b598-25f06179cea3" title="Be the Wheel – Theo Katzman" />
+
+An artist card:
+
+<ArtistCard name="Theo Katzman" />
+
+A feed that does not exist only causes a build warning and a simple card:
+
+<Track feedGuid="00000000-0000-0000-0000-000000000000" title="Unknown feed" />

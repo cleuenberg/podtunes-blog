@@ -1,0 +1,22 @@
+---
+import { useText, type Lang } from '@/i18n/ui';
+
+interface Props {
+  title?: string;
+  href: string;
+  lang: Lang;
+}
+
+const { title, href, lang } = Astro.props;
+const t = useText(lang);
+---
+
+<div class="not-prose border-border my-8 flex items-center gap-4 rounded-xl border border-dashed p-4">
+  <div class="bg-brand-gradient size-14 shrink-0 rounded-md"></div>
+  <div class="min-w-0">
+    <p class="font-semibold">{title ?? t.music.unavailable}</p>
+    <a href={href} class="text-link text-sm underline">
+      {t.music.openInApp}
+    </a>
+  </div>
+</div>

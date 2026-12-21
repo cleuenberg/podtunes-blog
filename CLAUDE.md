@@ -55,6 +55,10 @@ Der vollständige Plan steht in `PLAN.md`; bei Details gilt der Plan.
   und Schema in `src/content.config.ts` immer gemeinsam ändern.
 - **MDX-Komponenten** ohne `import` verwenden (Keystatic kann keine Importe lesen). Neue Komponenten
   in `src/pages/[slug].astro` und in `keystatic.config.ts` eintragen.
+- **Musik-Embeds** (`Track`, `Album`, `ArtistCard`) holen Daten zur Build-Zeit über
+  `src/lib/podcast-index.ts` (Cache in `.cache/`). Fehlt ein Feed oder der API-Key, gibt es eine
+  Warnung und eine einfache Karte, nie einen Build-Fehler. Cover werden beim Build heruntergeladen,
+  Audio lädt erst beim Klick. App-Links über `src/lib/podtunes-links.ts` (mit UTM), nicht `/g/…`.
 - **Seiten:** Artikel liegen unter `/blog/<slug>/`. Neue feste Seiten auf oberster Ebene in
   `reservedSlugs` (`src/lib/reserved-slugs.ts`) eintragen. Artikel immer über `getPosts()` laden, nie direkt.
 

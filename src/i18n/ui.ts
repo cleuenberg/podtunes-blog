@@ -45,6 +45,21 @@ interface UiText {
   appCtaText: string;
   appCtaWeb: string;
   appCtaZapstore: string;
+  music: {
+    track: string;
+    album: string;
+    artist: string;
+    play: (title: string) => string;
+    pause: (title: string) => string;
+    openInApp: string;
+    boost: string;
+    boostHint: string;
+    trackCount: (count: number) => string;
+    unavailable: string;
+    artistInApp: string;
+    website: string;
+    nostr: string;
+  };
 }
 
 const en: UiText = {
@@ -108,6 +123,21 @@ const en: UiText = {
     'Play independent music without an account and support artists directly.',
   appCtaWeb: 'Open the web app',
   appCtaZapstore: 'Get it on Zapstore',
+  music: {
+    track: 'Track',
+    album: 'Album',
+    artist: 'Artist',
+    play: (title) => `Play “${title}”`,
+    pause: (title) => `Pause “${title}”`,
+    openInApp: 'Open in podtunes',
+    boost: 'Boost',
+    boostHint: 'Send sats to the artist in podtunes',
+    trackCount: (count) => (count === 1 ? '1 track' : `${count} tracks`),
+    unavailable: 'Music on podtunes',
+    artistInApp: 'Artist page on podtunes',
+    website: 'Website',
+    nostr: 'Nostr profile',
+  },
 };
 
 // Add `de` here when the German version starts. Missing languages use English.

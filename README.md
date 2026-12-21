@@ -18,7 +18,7 @@ The local editor (Keystatic) is at <http://127.0.0.1:4321/keystatic>, see [docs/
 
 `pnpm build` only contains published articles. Use `SHOW_DRAFTS=true pnpm build` to include drafts.
 
-No environment variables are needed yet. `.env.example` lists the ones later milestones will use.
+Music embeds need a [Podcast Index](https://api.podcastindex.org) API key: copy `.env.example` to `.env` and fill in `PODCAST_INDEX_KEY` and `PODCAST_INDEX_SECRET`. Without them the build still works and shows simple cards instead.
 
 ## Checks
 
