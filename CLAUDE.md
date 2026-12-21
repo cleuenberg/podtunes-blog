@@ -26,13 +26,15 @@ Der vollständige Plan steht in `PLAN.md`; bei Details gilt der Plan.
 
 ## Befehle
 
-| Befehl         | Zweck                                                        |
-| -------------- | ------------------------------------------------------------ |
-| `pnpm dev`     | Entwicklungsserver, http://localhost:4321/blog/              |
-| `pnpm build`   | Statischer Build nach `dist/`, nur veröffentlichte Artikel   |
-| `pnpm preview` | Gebauten Stand lokal ansehen                                 |
-| `pnpm verify`  | Alles, was CI prüft: Format, ESLint, `astro check` und Build |
-| `pnpm format`  | Formatierung mit Prettier korrigieren                        |
+| Befehl            | Zweck                                                             |
+| ----------------- | ----------------------------------------------------------------- |
+| `pnpm dev`        | Entwicklungsserver, http://localhost:4321/blog/                   |
+| `pnpm build`      | Statischer Build nach `dist/`, nur veröffentlichte Artikel        |
+| `pnpm preview`    | Gebauten Stand lokal ansehen                                      |
+| `pnpm verify`     | Format, ESLint, `astro check`, Build, Build-Prüfung, Worker-Tests |
+| `pnpm format`     | Formatierung mit Prettier korrigieren                             |
+| `pnpm test:e2e`   | Smoke-Tests mit Playwright gegen `dist/` (läuft in CI)            |
+| `pnpm lighthouse` | Lighthouse CI gegen `dist/` (läuft in CI)                         |
 
 ## Technik
 
@@ -59,24 +61,32 @@ Der vollständige Plan steht in `PLAN.md`; bei Details gilt der Plan.
   `src/lib/podcast-index.ts` (Cache in `.cache/`). Fehlt ein Feed oder der API-Key, gibt es eine
   Warnung und eine einfache Karte, nie einen Build-Fehler. Cover werden beim Build heruntergeladen,
   Audio lädt erst beim Klick. App-Links über `src/lib/podtunes-links.ts` (mit UTM), nicht `/g/…`.
+- **Build und Deployment:** Ausgabe nach `dist/blog/`, daneben `_headers` (noindex für pages.dev)
+  und `_redirects` aus `src/build/cloudflare-pages.ts`. Der Worker in `worker/` wird nur über den
+  manuellen Workflow „Deploy Worker“ ausgespielt, nie automatisch.
+- **SEO:** Meta-Tags, Open Graph und JSON-LD in `src/components/Seo.astro`, Props über `BaseLayout`.
+  Canonical-URLs zeigen immer auf `https://podtunes.app/blog/…`. OG-Bilder entstehen beim Build
+  (`src/pages/og/[slug].png.ts`, Satori). Feeds enthalten nie Entwürfe. `robots.txt` gehört der App.
 - **Seiten:** Artikel liegen unter `/blog/<slug>/`. Neue feste Seiten auf oberster Ebene in
   `reservedSlugs` (`src/lib/reserved-slugs.ts`) eintragen. Artikel immer über `getPosts()` laden, nie direkt.
 
 ## Ordner
 
-| Pfad                   | Inhalt                                                |
-| ---------------------- | ----------------------------------------------------- |
-| `src/pages/`           | Routen                                                |
-| `src/layouts/`         | Seitenlayouts                                         |
-| `src/components/`      | Astro-Komponenten                                     |
-| `src/content/posts/`   | Artikel (Markdown/MDX, Schema: `PLAN.md` Abschnitt 3) |
-| `src/content/authors/` | Autoren                                               |
-| `src/assets/posts/`    | Bilder der Artikel, je Slug ein Ordner                |
-| `src/editor/`          | Anbindung von Keystatic an den Dev-Server             |
-| `src/lib/`             | Hilfsfunktionen                                       |
-| `src/i18n/ui.ts`       | Alle Oberflächentexte, nach Sprache getrennt          |
-| `src/styles/`          | Globales CSS und Design-Tokens                        |
-| `public/`              | Statische Dateien                                     |
-| `docs/`                | Anleitungen für Christian                             |
-| `worker/`              | Cloudflare Worker (ab M4)                             |
-| `scripts/`             | Redaktions-Skripte (ab M5)                            |
+| Pfad                   | Inhalt                                                  |
+| ---------------------- | ------------------------------------------------------- |
+| `src/pages/`           | Routen                                                  |
+| `src/layouts/`         | Seitenlayouts                                           |
+| `src/components/`      | Astro-Komponenten                                       |
+| `src/content/posts/`   | Artikel (Markdown/MDX, Schema: `PLAN.md` Abschnitt 3)   |
+| `src/content/authors/` | Autoren                                                 |
+| `src/assets/posts/`    | Bilder der Artikel, je Slug ein Ordner                  |
+| `src/editor/`          | Anbindung von Keystatic an den Dev-Server               |
+| `src/lib/`             | Hilfsfunktionen                                         |
+| `src/i18n/ui.ts`       | Alle Oberflächentexte, nach Sprache getrennt            |
+| `src/styles/`          | Globales CSS und Design-Tokens                          |
+| `public/`              | Statische Dateien                                       |
+| `docs/`                | Anleitungen für Christian                               |
+| `worker/`              | Cloudflare Worker mit Tests                             |
+| `e2e/`                 | Smoke-Tests (Playwright)                                |
+| `src/build/`           | Build-Integrationen (Cloudflare Pages)                  |
+| `scripts/`             | Build-Prüfung, lokaler Server, ab M5 Redaktions-Skripte |

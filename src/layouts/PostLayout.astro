@@ -9,6 +9,8 @@ import PostDate from '@/components/PostDate.astro';
 import { useText } from '@/i18n/ui';
 import { categoryPath, tagPath } from '@/lib/paths';
 import type { Post } from '@/lib/posts';
+import { postPath, withBase } from '@/lib/paths';
+import { SITE_URL } from '@/lib/site';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -20,9 +22,53 @@ const { data } = post;
 const t = useText(data.lang);
 const author = await getEntry(data.author);
 if (!author) throw new Error(`Unknown author in ${post.id}: ${data.author.id}`);
+
+const url = new URL(postPath(post.id), SITE_URL).toString();
+const image = new URL(withBase(`og/${post.id}.png`), SITE_URL).toString();
+const blogPosting = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.description,
+  inLanguage: data.lang,
+  url,
+  mainEntityOfPage: url,
+  image,
+  datePublished: data.publishedAt?.toISOString(),
+  dateModified: (data.updatedAt ?? data.publishedAt)?.toISOString(),
+  articleSection: t.categories[data.category].label,
+  keywords: data.tags.join(', ') || undefined,
+  author: {
+    '@type': 'Person',
+    name: author.data.name,
+    url: author.data.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'podtunes',
+    url: SITE_URL,
+    logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png` },
+  },
+  // Artists the article is about, as listed in the frontmatter.
+  about: data.artists?.length
+    ? data.artists.map((artist) => ({
+        '@type': 'MusicGroup',
+        name: artist.name,
+      }))
+    : undefined,
+};
 ---
 
 <BaseLayout
+  image={`og/${post.id}.png`}
+  article={{
+    publishedAt: data.publishedAt,
+    updatedAt: data.updatedAt,
+    author: author.data.name,
+    section: t.categories[data.category].label,
+    tags: data.tags,
+  }}
+  jsonLd={[blogPosting]}
   title={data.title}
   description={data.description}
   lang={data.lang}

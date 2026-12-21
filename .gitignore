@@ -13,3 +13,8 @@ dist/
 .claude/settings.local.json
 *.log
 .DS_Store
+
+# Test output
+.lighthouseci/
+test-results/
+playwright-report/
