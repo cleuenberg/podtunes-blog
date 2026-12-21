@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.cache/
+.wrangler/
+
+# Secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+.dev.vars
+
+.claude/settings.local.json
+*.log
+.DS_Store
