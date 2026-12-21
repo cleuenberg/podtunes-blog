@@ -4,6 +4,7 @@ import { useText } from '@/i18n/ui';
 import { postPath } from '@/lib/paths';
 import type { Post } from '@/lib/posts';
 import PostDate from './PostDate.astro';
+import StatusBadge from './StatusBadge.astro';
 
 interface Props {
   post: Post;
@@ -13,7 +14,8 @@ interface Props {
 }
 
 const { post, featured = false, headingLevel: Heading = 'h2' } = Astro.props;
-const { title, description, category, cover, publishedAt, lang } = post.data;
+const { title, description, category, cover, publishedAt, status, lang } =
+  post.data;
 const t = useText(lang);
 ---
 
@@ -47,6 +49,7 @@ const t = useText(lang);
       <span>{t.categories[category].label}</span>
       <span aria-hidden="true">·</span>
       <PostDate date={publishedAt} lang={lang} />
+      {status !== 'published' && <StatusBadge status={status} lang={lang} />}
     </p>
     <Heading
       class:list={[
@@ -56,7 +59,7 @@ const t = useText(lang);
     >
       {/* The stretched link makes the whole card clickable. */}
       <a
-        href={postPath(post.data.slug)}
+        href={postPath(post.id)}
         class="decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0"
       >
         {title}

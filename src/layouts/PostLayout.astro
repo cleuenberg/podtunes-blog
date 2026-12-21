@@ -1,7 +1,10 @@
 ---
 import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import AiNotice from '@/components/AiNotice.astro';
+import AppCta from '@/components/AppCta.astro';
 import Callout from '@/components/Callout.astro';
+import DraftBanner from '@/components/DraftBanner.astro';
 import PostDate from '@/components/PostDate.astro';
 import { useText } from '@/i18n/ui';
 import { categoryPath, tagPath } from '@/lib/paths';
@@ -15,9 +18,19 @@ interface Props {
 const { post } = Astro.props;
 const { data } = post;
 const t = useText(data.lang);
+const author = await getEntry(data.author);
+if (!author) throw new Error(`Unknown author in ${post.id}: ${data.author.id}`);
 ---
 
-<BaseLayout title={data.title} description={data.description} lang={data.lang}>
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  lang={data.lang}
+  noindex={data.status !== 'published'}
+>
+  {data.status !== 'published' && (
+    <DraftBanner status={data.status} lang={data.lang} />
+  )}
   <article class="mx-auto max-w-[35rem]">
     <header>
       <p class="text-sm font-medium">
@@ -35,7 +48,7 @@ const t = useText(data.lang);
         {data.description}
       </p>
       <p class="text-muted-foreground mt-4 flex flex-wrap gap-x-1.5 text-sm">
-        <span>{`${t.by} ${data.author}`}</span>
+        <span>{`${t.by} ${author.data.name}`}</span>
         <span aria-hidden="true">·</span>
         <PostDate date={data.publishedAt} lang={data.lang} />
         {data.updatedAt && (
@@ -108,7 +121,10 @@ const t = useText(data.lang);
           ))}
         </ul>
       )}
-      {data.aiAssisted && <AiNotice author={data.author} lang={data.lang} />}
+      {data.aiAssisted && (
+        <AiNotice author={author.data.name} lang={data.lang} />
+      )}
+      <AppCta slug={post.id} lang={data.lang} />
     </footer>
   </article>
 </BaseLayout>

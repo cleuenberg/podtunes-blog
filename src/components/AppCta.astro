@@ -1,0 +1,32 @@
+---
+import { useText, type Lang } from '@/i18n/ui';
+
+interface Props {
+  slug: string;
+  lang: Lang;
+}
+
+const { slug, lang } = Astro.props;
+const t = useText(lang);
+const utm = new URLSearchParams({
+  utm_source: 'blog',
+  utm_medium: 'article',
+  utm_campaign: slug,
+});
+---
+
+<aside class="bg-card border-border rounded-xl border p-5">
+  <h2 class="font-semibold">{t.appCtaTitle}</h2>
+  <p class="text-muted-foreground mt-1">{t.appCtaText}</p>
+  <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+    <a href={`/?${utm}`} class="text-link py-1 underline">
+      {t.appCtaWeb}
+    </a>
+    <a
+      href="https://zapstore.dev/apps/app.podtunes"
+      class="text-link py-1 underline"
+    >
+      {t.appCtaZapstore}
+    </a>
+  </p>
+</aside>

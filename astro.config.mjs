@@ -2,6 +2,7 @@
 import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
+import { localEditor } from './src/editor/integration.ts';
 
 export default defineConfig({
   site: 'https://podtunes.app',
@@ -15,7 +16,7 @@ export default defineConfig({
     defaultLocale: 'en',
     routing: { prefixDefaultLocale: false },
   },
-  integrations: [mdx()],
+  integrations: [mdx(), localEditor()],
   vite: {
     plugins: [tailwindcss()],
   },

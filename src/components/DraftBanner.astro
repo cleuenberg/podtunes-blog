@@ -1,0 +1,19 @@
+---
+import { useText, type Lang } from '@/i18n/ui';
+
+interface Props {
+  status: 'draft' | 'review';
+  lang: Lang;
+}
+
+const { status, lang } = Astro.props;
+const t = useText(lang);
+---
+
+<div
+  role="note"
+  class="mx-auto mb-8 max-w-[35rem] rounded-md bg-amber-300 px-4 py-3 text-black"
+>
+  <strong class="mr-2 uppercase">{t.status[status]}</strong>
+  <span>{t.draftNotice}</span>
+</div>

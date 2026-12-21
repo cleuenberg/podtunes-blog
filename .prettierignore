@@ -3,3 +3,6 @@ dist/
 .cache/
 pnpm-lock.yaml
 PLAN.md
+
+# Written by the Keystatic editor, which has its own Markdown style
+src/content/
