@@ -1,0 +1,64 @@
+# podtunes blog: Projektkonventionen
+
+Blog für [podtunes](https://podtunes.app), einen accountlosen Musikplayer für Value4Value-Musik.
+Eigenes Repo, eigenes Deployment (Cloudflare Pages), öffentlich unter **https://podtunes.app/blog**.
+Ein Cloudflare Worker leitet nur `/blog*` hierher, alles andere geht an die App (Lovable).
+Der vollständige Plan steht in `PLAN.md`; bei Details gilt der Plan.
+
+## Harte Regeln
+
+- **Nichts automatisch veröffentlichen:** weder Artikel noch Nostr-Events noch Social-Posts.
+  Nur Christian setzt `status: 'published'`.
+- **Repo `cleuenberg/podtunes` nur lesen**, nie ändern.
+- **Keine Konten, DNS-Einträge, Domain-Einstellungen oder Worker-Routen selbst anlegen oder ändern.**
+  Dafür Anleitungen in `docs/` schreiben, Christian führt sie aus.
+- **Keine Secrets im Repo.** Neue Variablen nur mit Namen in `.env.example` eintragen.
+  Der Nostr-Schlüssel kommt nie in CI. Dieses Repo ist öffentlich.
+- **Keine Tracker, keine Cookies**, nichts, was ein Cookie-Banner nötig macht.
+- Keine erfundenen Zitate, Meinungen oder Hörerlebnisse in Artikeln.
+
+## Arbeitsweise
+
+- Meilenstein für Meilenstein (`PLAN.md`, Abschnitt 5). Nach jedem anhalten, zusammenfassen,
+  Prüfschritte nennen und auf Freigabe warten.
+- Änderungen über Branch und Pull Request. Vor dem Push `pnpm verify` ausführen.
+- Mit Christian Deutsch sprechen. Code, Kommentare, Commits und UI-Texte sind Englisch.
+
+## Befehle
+
+| Befehl         | Zweck                                                        |
+| -------------- | ------------------------------------------------------------ |
+| `pnpm dev`     | Entwicklungsserver, http://localhost:4321/blog/              |
+| `pnpm build`   | Statischer Build nach `dist/`                                |
+| `pnpm preview` | Gebauten Stand lokal ansehen                                 |
+| `pnpm verify`  | Alles, was CI prüft: Format, ESLint, `astro check` und Build |
+| `pnpm format`  | Formatierung mit Prettier korrigieren                        |
+
+## Technik
+
+- Astro (statisch), TypeScript strict, Tailwind CSS 4, pnpm, Node 24 (`.nvmrc`).
+- TypeScript bleibt auf 6.x, solange `@astrojs/check` und `typescript-eslint` 7 nicht unterstützen.
+- **URLs:** `base: '/blog'`, `trailingSlash: 'always'`. Interne Links und Dateien aus `public/`
+  immer über `withBase()` aus `src/lib/paths.ts`, nie hart mit `/` beginnen.
+  Ausnahme: Links zurück zur App (`/`).
+- **So wenig JavaScript wie möglich.** Inseln nur für den Player.
+- **Sprache:** Inhalte auf Englisch unter `/blog/…`. Deutsch ist für später vorbereitet
+  (`/blog/de/…`, `lang` im Frontmatter), deshalb keine Annahme „es gibt nur Englisch“ einbauen.
+- **Design:** Tokens in `src/styles/global.css` stammen aus der App. Dunkel ist Standard,
+  hell über `data-theme="light"` am `<html>`. Farben immer über Tokens, nicht direkt.
+  Wortmarke: „pod“ fett, „tunes“ normal.
+
+## Ordner
+
+| Pfad                 | Inhalt                                                |
+| -------------------- | ----------------------------------------------------- |
+| `src/pages/`         | Routen                                                |
+| `src/layouts/`       | Seitenlayouts                                         |
+| `src/components/`    | Astro-Komponenten                                     |
+| `src/content/posts/` | Artikel (Markdown/MDX, Schema: `PLAN.md` Abschnitt 3) |
+| `src/lib/`           | Hilfsfunktionen                                       |
+| `src/styles/`        | Globales CSS und Design-Tokens                        |
+| `public/`            | Statische Dateien                                     |
+| `docs/`              | Anleitungen für Christian                             |
+| `worker/`            | Cloudflare Worker (ab M4)                             |
+| `scripts/`           | Redaktions-Skripte (ab M5)                            |
