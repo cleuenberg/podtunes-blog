@@ -15,7 +15,6 @@ export interface Release {
   artist: string;
   image?: string;
   hasValue: boolean;
-  isMusic: boolean;
   tracks: Track[];
 }
 
@@ -96,8 +95,12 @@ async function loadRelease(feedGuid: string): Promise<Release | undefined> {
     return undefined;
   }
   const feedHasValue = hasValue(feed.value);
-  if (feed.medium && feed.medium !== 'music') {
-    warnOnce(`Feed ${feedGuid} ("${feed.title}") is not marked as music.`);
+  if (feed.medium !== 'music') {
+    // The blog is about music; a podcast GUID here is almost always a mistake.
+    warnOnce(
+      `Feed ${feedGuid} ("${feed.title}") is not a music feed (medium: ${feed.medium || 'none'}), showing a simple card.`,
+    );
+    return undefined;
   }
   const tracks = (episodesResponse?.items ?? [])
     .toSorted(albumOrder)
@@ -109,7 +112,6 @@ async function loadRelease(feedGuid: string): Promise<Release | undefined> {
     artist: clean(feed.author) ?? clean(feed.ownerName) ?? '',
     image: clean(feed.artwork) ?? clean(feed.image),
     hasValue: feedHasValue || tracks.some((track) => track.hasValue),
-    isMusic: feed.medium === 'music',
     tracks,
   };
 }
