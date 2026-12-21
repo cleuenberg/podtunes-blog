@@ -14,6 +14,10 @@ pnpm dev
 
 Then open <http://localhost:4321/blog/>. The site lives below `/blog`, so `/` returns a 404.
 
+The local editor (Keystatic) is at <http://127.0.0.1:4321/keystatic>, see [docs/editor.md](docs/editor.md) (German).
+
+`pnpm build` only contains published articles. Use `SHOW_DRAFTS=true pnpm build` to include drafts.
+
 No environment variables are needed yet. `.env.example` lists the ones later milestones will use.
 
 ## Checks

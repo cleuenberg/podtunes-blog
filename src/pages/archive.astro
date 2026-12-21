@@ -1,6 +1,7 @@
 ---
 import PageHeader from '@/components/PageHeader.astro';
 import PostDate from '@/components/PostDate.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
 import { defaultLang, useText } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { postPath, tagPath } from '@/lib/paths';
@@ -31,11 +32,14 @@ for (const post of posts) {
               <PostDate date={post.data.publishedAt} lang={lang} />
             </span>
             <a
-              href={postPath(post.data.slug)}
+              href={postPath(post.id)}
               class="font-medium underline-offset-4 hover:underline"
             >
               {post.data.title}
             </a>
+            {post.data.status !== 'published' && (
+              <StatusBadge status={post.data.status} lang={lang} />
+            )}
             <span class="text-muted-foreground text-sm sm:ml-auto">
               {t.categories[post.data.category].label}
             </span>

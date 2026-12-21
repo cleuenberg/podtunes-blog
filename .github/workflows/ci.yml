@@ -32,3 +32,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm check
       - run: pnpm build
+      # Production skips drafts, so render them here to catch broken articles.
+      - name: Build including drafts
+        run: pnpm build
+        env:
+          SHOW_DRAFTS: 'true'

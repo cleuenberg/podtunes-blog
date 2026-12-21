@@ -29,7 +29,7 @@ Der vollständige Plan steht in `PLAN.md`; bei Details gilt der Plan.
 | Befehl         | Zweck                                                        |
 | -------------- | ------------------------------------------------------------ |
 | `pnpm dev`     | Entwicklungsserver, http://localhost:4321/blog/              |
-| `pnpm build`   | Statischer Build nach `dist/`                                |
+| `pnpm build`   | Statischer Build nach `dist/`, nur veröffentlichte Artikel   |
 | `pnpm preview` | Gebauten Stand lokal ansehen                                 |
 | `pnpm verify`  | Alles, was CI prüft: Format, ESLint, `astro check` und Build |
 | `pnpm format`  | Formatierung mit Prettier korrigieren                        |
@@ -48,21 +48,31 @@ Der vollständige Plan steht in `PLAN.md`; bei Details gilt der Plan.
   hell über `data-theme="light"` am `<html>`. Neue Seiten in beiden Themen prüfen. Farben immer über Tokens, nicht direkt.
   Wortmarke: „pod“ fett, „tunes“ normal.
 
+- **Status:** `draft` und `review` erscheinen nur im Dev-Server, in Cloudflare-Previews und mit
+  `SHOW_DRAFTS=true`. Jeder andere Build zeigt nur `published`. Die Logik steht in `src/lib/posts.ts`.
+- **Slug = Dateiname** (`src/content/posts/<slug>.mdx`), kein eigenes Feld im Frontmatter.
+- **Editor:** Keystatic, nur im Dev-Server (`src/editor/`), nie im Build. Felder in `keystatic.config.ts`
+  und Schema in `src/content.config.ts` immer gemeinsam ändern.
+- **MDX-Komponenten** ohne `import` verwenden (Keystatic kann keine Importe lesen). Neue Komponenten
+  in `src/pages/[slug].astro` und in `keystatic.config.ts` eintragen.
 - **Seiten:** Artikel liegen unter `/blog/<slug>/`. Neue feste Seiten auf oberster Ebene in
-  `reservedSlugs` (`src/lib/paths.ts`) eintragen. Artikel immer über `getPosts()` laden, nie direkt.
+  `reservedSlugs` (`src/lib/reserved-slugs.ts`) eintragen. Artikel immer über `getPosts()` laden, nie direkt.
 
 ## Ordner
 
-| Pfad                 | Inhalt                                                |
-| -------------------- | ----------------------------------------------------- |
-| `src/pages/`         | Routen                                                |
-| `src/layouts/`       | Seitenlayouts                                         |
-| `src/components/`    | Astro-Komponenten                                     |
-| `src/content/posts/` | Artikel (Markdown/MDX, Schema: `PLAN.md` Abschnitt 3) |
-| `src/lib/`           | Hilfsfunktionen                                       |
-| `src/i18n/ui.ts`     | Alle Oberflächentexte, nach Sprache getrennt          |
-| `src/styles/`        | Globales CSS und Design-Tokens                        |
-| `public/`            | Statische Dateien                                     |
-| `docs/`              | Anleitungen für Christian                             |
-| `worker/`            | Cloudflare Worker (ab M4)                             |
-| `scripts/`           | Redaktions-Skripte (ab M5)                            |
+| Pfad                   | Inhalt                                                |
+| ---------------------- | ----------------------------------------------------- |
+| `src/pages/`           | Routen                                                |
+| `src/layouts/`         | Seitenlayouts                                         |
+| `src/components/`      | Astro-Komponenten                                     |
+| `src/content/posts/`   | Artikel (Markdown/MDX, Schema: `PLAN.md` Abschnitt 3) |
+| `src/content/authors/` | Autoren                                               |
+| `src/assets/posts/`    | Bilder der Artikel, je Slug ein Ordner                |
+| `src/editor/`          | Anbindung von Keystatic an den Dev-Server             |
+| `src/lib/`             | Hilfsfunktionen                                       |
+| `src/i18n/ui.ts`       | Alle Oberflächentexte, nach Sprache getrennt          |
+| `src/styles/`          | Globales CSS und Design-Tokens                        |
+| `public/`              | Statische Dateien                                     |
+| `docs/`                | Anleitungen für Christian                             |
+| `worker/`              | Cloudflare Worker (ab M4)                             |
+| `scripts/`             | Redaktions-Skripte (ab M5)                            |

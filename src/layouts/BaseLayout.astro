@@ -10,9 +10,11 @@ interface Props {
   title?: string;
   description: string;
   lang?: Lang;
+  /** Keeps unpublished articles out of search engines. */
+  noindex?: boolean;
 }
 
-const { title, description, lang = defaultLang } = Astro.props;
+const { title, description, lang = defaultLang, noindex = false } = Astro.props;
 const t = useText(lang);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -24,6 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} – ${t.blogTitle}` : t.blogTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase('favicon.png')} type="image/png" />
     <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />

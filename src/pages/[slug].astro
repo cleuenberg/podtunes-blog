@@ -1,12 +1,13 @@
 ---
 import { render } from 'astro:content';
+import Callout from '@/components/Callout.astro';
 import PostLayout from '@/layouts/PostLayout.astro';
 import { getPosts, type Post } from '@/lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
   return posts.map((post) => ({
-    params: { slug: post.data.slug },
+    params: { slug: post.id },
     props: { post },
   }));
 }
@@ -17,8 +18,11 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
+// Usable in every article without an import; the editor offers the same set.
+const components = { Callout };
 ---
 
 <PostLayout post={post}>
-  <Content />
+  <Content components={components} />
 </PostLayout>

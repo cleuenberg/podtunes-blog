@@ -1,12 +1,40 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { defaultLang, type Lang } from '@/i18n/ui';
 import { slugify } from './paths';
+import { reservedSlugs } from './reserved-slugs';
 
 export type Post = CollectionEntry<'posts'>;
 
-/** All articles of one language, newest first. Undated drafts come first. */
+/**
+ * Drafts and articles in review are only visible in the dev server, in
+ * Cloudflare preview builds and with SHOW_DRAFTS=true. Every other build shows
+ * published articles only, so forgetting a setting never leaks a draft.
+ */
+const showDrafts =
+  import.meta.env.DEV ||
+  process.env.SHOW_DRAFTS === 'true' ||
+  (process.env.CF_PAGES === '1' &&
+    !!process.env.CF_PAGES_BRANCH &&
+    process.env.CF_PAGES_BRANCH !== 'main');
+
+export const isPublished = (post: Post) => post.data.status === 'published';
+
+/**
+ * All visible articles of one language, newest first. Undated ones come first.
+ * Always use this instead of `getCollection('posts')`.
+ */
 export async function getPosts(lang: Lang = defaultLang): Promise<Post[]> {
-  const posts = await getCollection('posts', ({ data }) => data.lang === lang);
+  const posts = await getCollection(
+    'posts',
+    (post) => post.data.lang === lang && (showDrafts || isPublished(post)),
+  );
+  for (const { id } of posts) {
+    if (reservedSlugs.has(id) || slugify(id) !== id) {
+      throw new Error(
+        `"${id}" is not a valid article slug. Rename src/content/posts/${id}.mdx.`,
+      );
+    }
+  }
   const time = (post: Post) => post.data.publishedAt?.getTime() ?? Infinity;
   return posts.sort((a, b) =>
     time(a) === time(b)

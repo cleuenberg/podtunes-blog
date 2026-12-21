@@ -39,6 +39,12 @@ interface UiText {
   notFoundTitle: string;
   notFoundText: string;
   backToBlog: string;
+  status: Record<'draft' | 'review', string>;
+  draftNotice: string;
+  appCtaTitle: string;
+  appCtaText: string;
+  appCtaWeb: string;
+  appCtaZapstore: string;
 }
 
 const en: UiText = {
@@ -95,6 +101,13 @@ const en: UiText = {
   notFoundTitle: 'Page not found',
   notFoundText: 'This page does not exist or has moved.',
   backToBlog: 'Back to the blog',
+  status: { draft: 'Draft', review: 'In review' },
+  draftNotice: 'This article is not published. Only previews show it.',
+  appCtaTitle: 'Listen on podtunes',
+  appCtaText:
+    'Play independent music without an account and support artists directly.',
+  appCtaWeb: 'Open the web app',
+  appCtaZapstore: 'Get it on Zapstore',
 };
 
 // Add `de` here when the German version starts. Missing languages use English.
