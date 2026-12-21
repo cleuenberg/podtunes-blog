@@ -50,13 +50,14 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 async function request(
   url: string,
   headers: Record<string, string>,
+  as: 'json' | 'text',
 ): Promise<unknown> {
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(url, {
       headers,
       signal: AbortSignal.timeout(15_000),
     });
-    if (response.ok) return response.json();
+    if (response.ok) return as === 'json' ? response.json() : response.text();
     const retry = response.status === 429 || response.status >= 500;
     if (!retry || attempt === 3) {
       throw new Error(`HTTP ${response.status} for ${new URL(url).pathname}`);
@@ -87,12 +88,24 @@ export function podcastIndexGet<T>(
 ): Promise<T | undefined> {
   const query = new URLSearchParams(params).toString();
   const id = `${endpoint}?${query}`;
-  const pending = inFlight.get(id) ?? load(id, `${API}${id}`);
+  const pending = inFlight.get(id) ?? load(id, `${API}${id}`, 'json');
   inFlight.set(id, pending);
   return pending as Promise<T | undefined>;
 }
 
-async function load(id: string, url: string): Promise<unknown> {
+/** Fetch a feed's RSS directly, for data the Podcast Index does not have. */
+export function fetchFeed(url: string): Promise<string | undefined> {
+  const id = `rss:${url}`;
+  const pending = inFlight.get(id) ?? load(id, url, 'text');
+  inFlight.set(id, pending);
+  return pending as Promise<string | undefined>;
+}
+
+async function load(
+  id: string,
+  url: string,
+  as: 'json' | 'text',
+): Promise<unknown> {
   const file = path.join(
     cacheDir,
     `${createHash('sha1').update(id).digest('hex')}.json`,
@@ -100,7 +113,7 @@ async function load(id: string, url: string): Promise<unknown> {
   const cached = await readCache(file);
   if (cached && Date.now() - cached.savedAt < maxAgeMs) return cached.data;
 
-  const headers = authHeaders();
+  const headers = as === 'text' ? { 'User-Agent': USER_AGENT } : authHeaders();
   if (!headers) {
     warnOnce(
       'PODCAST_INDEX_KEY and PODCAST_INDEX_SECRET are not set, music embeds use cached data or a simple card.',
@@ -110,7 +123,7 @@ async function load(id: string, url: string): Promise<unknown> {
 
   const result = (queue = queue.then(async () => {
     await sleep(250);
-    return request(url, headers);
+    return request(url, headers, as);
   }));
   try {
     const data = await result;
@@ -120,7 +133,7 @@ async function load(id: string, url: string): Promise<unknown> {
   } catch (error) {
     queue = Promise.resolve();
     warnOnce(
-      `Podcast Index request ${id} failed (${(error as Error).message})${cached ? ', using older cached data' : ''}.`,
+      `Request ${id} failed (${(error as Error).message})${cached ? ', using older cached data' : ''}.`,
     );
     return cached?.data;
   }

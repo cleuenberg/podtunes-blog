@@ -5,10 +5,12 @@ import { warnOnce } from '@/lib/podcast-index';
 interface Props {
   src?: string;
   size: number;
+  /** Round, for artist pictures. */
+  round?: boolean;
   class?: string;
 }
 
-const { src, size, class: className } = Astro.props;
+const { src, size, round = false, class: className } = Astro.props;
 
 // Covers are downloaded and optimised at build time, so visitors never load
 // images from third-party servers.
@@ -39,11 +41,19 @@ if (src) {
     alt=""
     loading="lazy"
     decoding="async"
-    class:list={['bg-muted shrink-0 rounded-md object-cover', className]}
+    class:list={[
+      'bg-muted shrink-0 object-cover',
+      round ? 'rounded-full' : 'rounded-md',
+      className,
+    ]}
   />
 ) : (
   <div
-    class:list={['bg-brand-gradient shrink-0 rounded-md', className]}
+    class:list={[
+      'bg-brand-gradient shrink-0',
+      round ? 'rounded-full' : 'rounded-md',
+      className,
+    ]}
     style={`width:${size}px;height:${size}px`}
   />
 )}

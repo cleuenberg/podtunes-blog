@@ -1,4 +1,4 @@
-import { podcastIndexGet, warnOnce } from './podcast-index';
+import { fetchFeed, podcastIndexGet, warnOnce } from './podcast-index';
 
 export interface Track {
   guid: string;
@@ -29,6 +29,7 @@ interface PiFeed {
   image?: string;
   artwork?: string;
   medium?: string;
+  url?: string;
   value?: PiValue;
 }
 
@@ -114,6 +115,70 @@ async function loadRelease(feedGuid: string): Promise<Release | undefined> {
     hasValue: feedHasValue || tracks.some((track) => track.hasValue),
     tracks,
   };
+}
+
+export interface Publisher {
+  name?: string;
+  image?: string;
+}
+
+const xmlText = (text?: string) =>
+  text
+    ?.replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, '$1')
+    .replace(/&amp;/g, '&')
+    .trim() || undefined;
+
+/** Reads name and picture from a publisher feed's RSS. */
+async function readPublisherFeed(url: string): Promise<Publisher | undefined> {
+  const xml = await fetchFeed(url);
+  if (!xml) return undefined;
+  const channel = xml.split(/<item[\s>]/)[0] ?? xml;
+  return {
+    name: xmlText(channel.match(/<title>([\s\S]*?)<\/title>/)?.[1]),
+    image: xmlText(
+      channel.match(/<itunes:image[^>]*href="([^"]+)"/)?.[1] ??
+        channel.match(/<image>[\s\S]*?<url>([\s\S]*?)<\/url>/)?.[1],
+    ),
+  };
+}
+
+const publishers = new Map<string, Promise<Publisher | undefined>>();
+
+/**
+ * Finds the artist behind a release: the release's own RSS links to the
+ * artist's publisher feed (<podcast:remoteItem medium="publisher">), whose
+ * image is the artist picture. Many publisher feeds are not in the Podcast
+ * Index, so both feeds are read directly.
+ */
+export function getPublisherOfRelease(
+  feedGuid: string,
+): Promise<Publisher | undefined> {
+  const guid = feedGuid.trim();
+  let publisher = publishers.get(guid);
+  if (!publisher) {
+    publisher = (async () => {
+      const response = await podcastIndexGet<{ feed?: PiFeed | [] }>(
+        '/podcasts/byguid',
+        { guid },
+      );
+      const feed = response?.feed;
+      if (!feed || Array.isArray(feed) || !feed.url) return undefined;
+      const xml = await fetchFeed(feed.url);
+      const remote = xml
+        ?.match(/<podcast:remoteItem\b[^>]*>/g)
+        ?.find((tag) => /medium="publisher"/.test(tag));
+      const url = remote?.match(/feedUrl="([^"]+)"/)?.[1];
+      if (!url) {
+        warnOnce(
+          `Release ${guid} ("${feed.title}") does not name a publisher feed.`,
+        );
+        return undefined;
+      }
+      return readPublisherFeed(xmlText(url) ?? url);
+    })();
+    publishers.set(guid, publisher);
+  }
+  return publisher;
 }
 
 /** One track of a release. Without itemGuid, the first track. */

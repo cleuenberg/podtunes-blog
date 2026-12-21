@@ -29,8 +29,10 @@ pnpm dev
 - **Track:** ein Song mit Player. Feed-GUID ist die `podcast:guid` des Albums oder der Single,
   Item-GUID die `guid` des Songs. Ohne Item-GUID erscheint der erste Song.
 - **Album:** Cover und Trackliste mit Player.
-- **Artist card:** Name, Bild und Links. Die podtunes-ID steht in der Adresse der Künstlerseite:
-  `podtunes.app/artists/<id>`.
+- **Artist card:** Name, Bild und Links. Trag bei „Feed GUID of a release“ die GUID eines
+  Albums oder einer Single des Künstlers ein. Das Bild kommt dann aus dem Publisher-Feed, auf den
+  der Release verweist, und ersatzweise aus dessen Cover. Mit einer Bild-URL überschreibst du das.
+  Die podtunes-ID steht in der Adresse der Künstlerseite: `podtunes.app/artists/<id>`.
 
 GUIDs findest du auf podcastindex.org oder im Feed. „Open in podtunes“ und „Boost“ führen auf die
 passende Seite der App. Für echte Daten braucht der Build `PODCAST_INDEX_KEY` und

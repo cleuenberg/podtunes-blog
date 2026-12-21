@@ -188,7 +188,15 @@ export default config({
                   label: 'Name',
                   validation: { isRequired: true },
                 }),
-                image: fields.url({ label: 'Image URL' }),
+                feedGuid: fields.text({
+                  label: 'Feed GUID of a release',
+                  description:
+                    "Provides the picture from the artist's publisher feed, or the cover",
+                }),
+                image: fields.url({
+                  label: 'Image URL',
+                  description: 'Overrides the automatic picture',
+                }),
                 website: fields.url({ label: 'Website' }),
                 npub: fields.text({ label: 'Nostr npub' }),
                 podtunesId: fields.text({
