@@ -1,13 +1,20 @@
 ---
 import '@/styles/global.css';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import { defaultLang, useText, type Lang } from '@/i18n/ui';
+import { withBase } from '@/lib/paths';
 
 interface Props {
-  title: string;
+  /** Page title without the blog name. Leave out on the start page. */
+  title?: string;
   description: string;
-  lang?: 'en' | 'de';
+  lang?: Lang;
 }
 
-const { title, description, lang = 'en' } = Astro.props;
+const { title, description, lang = defaultLang } = Astro.props;
+const t = useText(lang);
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -15,11 +22,32 @@ const { title, description, lang = 'en' } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{title ? `${title} – ${t.blogTitle}` : t.blogTitle}</title>
     <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase('favicon.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+    {/* Runs before the first paint so the light theme does not flash dark. */}
+    <script is:inline>
+      try {
+        if (localStorage.getItem('podtunes-blog-theme') === 'light')
+          document.documentElement.dataset.theme = 'light';
+      } catch {
+        // Storage can be blocked; stay with the dark default.
+      }
+    </script>
   </head>
-  <body class="min-h-screen antialiased">
-    <slot />
+  <body class="flex min-h-screen flex-col antialiased">
+    <a
+      href="#content"
+      class="bg-primary text-primary-foreground sr-only z-50 rounded-md px-4 py-2 focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+    >
+      {t.skipToContent}
+    </a>
+    <Header lang={lang} />
+    <main id="content" class="mx-auto w-full max-w-5xl flex-1 px-4 pt-10">
+      <slot />
+    </main>
+    <Footer lang={lang} />
   </body>
 </html>

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
 /* Dark is the default; the light theme is opted into with data-theme="light". */
 @custom-variant dark (&:where(:root:not([data-theme='light']) *));
@@ -15,6 +16,10 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-brand-blue: #0b6add;
+  --color-brand-cyan: #09b5fc;
+  --color-brand-orange: #fe6534;
 }
 
 :root {
@@ -29,6 +34,7 @@
   --muted-foreground: oklch(0.704 0.04 256.788);
   --border: oklch(1 0 0 / 10%);
   --ring: oklch(0.551 0.027 264.364);
+  --link: oklch(0.725 0.128 256.3);
 }
 
 :root[data-theme='light'] {
@@ -43,6 +49,7 @@
   --muted-foreground: oklch(0.554 0.046 257.417);
   --border: oklch(0.929 0.013 255.508);
   --ring: oklch(0.704 0.04 256.788);
+  --link: oklch(0.453 0.166 258.8);
 }
 
 /* Brand gradient of the podtunes signet: electric blue -> cyan -> orange. */
@@ -54,6 +61,30 @@
     #0b6add 58%,
     #09b5fc 100%
   );
+}
+
+/* Long-form text in the colours of the active theme. */
+@utility prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--link);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--color-brand-blue);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+
+  /* The plugin adds backticks and quotation marks; articles bring their own. */
+  & :is(code, blockquote p)::before,
+  & :is(code, blockquote p)::after {
+    content: none;
+  }
 }
 
 @layer base {

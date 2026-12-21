@@ -1,0 +1,23 @@
+---
+interface Props {
+  type?: 'disclosure' | 'tip' | 'note';
+  title?: string;
+}
+
+const { type = 'note', title } = Astro.props;
+const accents = {
+  disclosure: 'border-l-brand-orange',
+  tip: 'border-l-brand-cyan',
+  note: 'border-l-brand-blue',
+};
+---
+
+<aside
+  class:list={[
+    'not-prose bg-card border-border my-6 rounded-md border border-l-4 px-4 py-3 text-base',
+    accents[type],
+  ]}
+>
+  {title && <p class="font-semibold">{title}</p>}
+  <slot />
+</aside>

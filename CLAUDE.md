@@ -45,8 +45,11 @@ Der vollständige Plan steht in `PLAN.md`; bei Details gilt der Plan.
 - **Sprache:** Inhalte auf Englisch unter `/blog/…`. Deutsch ist für später vorbereitet
   (`/blog/de/…`, `lang` im Frontmatter), deshalb keine Annahme „es gibt nur Englisch“ einbauen.
 - **Design:** Tokens in `src/styles/global.css` stammen aus der App. Dunkel ist Standard,
-  hell über `data-theme="light"` am `<html>`. Farben immer über Tokens, nicht direkt.
+  hell über `data-theme="light"` am `<html>`. Neue Seiten in beiden Themen prüfen. Farben immer über Tokens, nicht direkt.
   Wortmarke: „pod“ fett, „tunes“ normal.
+
+- **Seiten:** Artikel liegen unter `/blog/<slug>/`. Neue feste Seiten auf oberster Ebene in
+  `reservedSlugs` (`src/lib/paths.ts`) eintragen. Artikel immer über `getPosts()` laden, nie direkt.
 
 ## Ordner
 
@@ -57,6 +60,7 @@ Der vollständige Plan steht in `PLAN.md`; bei Details gilt der Plan.
 | `src/components/`    | Astro-Komponenten                                     |
 | `src/content/posts/` | Artikel (Markdown/MDX, Schema: `PLAN.md` Abschnitt 3) |
 | `src/lib/`           | Hilfsfunktionen                                       |
+| `src/i18n/ui.ts`     | Alle Oberflächentexte, nach Sprache getrennt          |
 | `src/styles/`        | Globales CSS und Design-Tokens                        |
 | `public/`            | Statische Dateien                                     |
 | `docs/`              | Anleitungen für Christian                             |

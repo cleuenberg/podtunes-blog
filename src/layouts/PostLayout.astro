@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import AiNotice from '@/components/AiNotice.astro';
+import Callout from '@/components/Callout.astro';
+import PostDate from '@/components/PostDate.astro';
+import { useText } from '@/i18n/ui';
+import { categoryPath, tagPath } from '@/lib/paths';
+import type { Post } from '@/lib/posts';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const t = useText(data.lang);
+---
+
+<BaseLayout title={data.title} description={data.description} lang={data.lang}>
+  <article class="mx-auto max-w-[35rem]">
+    <header>
+      <p class="text-sm font-medium">
+        <a
+          href={categoryPath(data.category)}
+          class="text-link underline-offset-4 hover:underline"
+        >
+          {t.categories[data.category].label}
+        </a>
+      </p>
+      <h1 class="mt-2 text-3xl leading-tight font-bold tracking-tight text-balance md:text-4xl md:leading-tight">
+        {data.title}
+      </h1>
+      <p class="text-muted-foreground mt-4 text-xl leading-relaxed">
+        {data.description}
+      </p>
+      <p class="text-muted-foreground mt-4 flex flex-wrap gap-x-1.5 text-sm">
+        <span>{`${t.by} ${data.author}`}</span>
+        <span aria-hidden="true">·</span>
+        <PostDate date={data.publishedAt} lang={data.lang} />
+        {data.updatedAt && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{t.updated}</span>
+            <PostDate date={data.updatedAt} lang={data.lang} />
+          </>
+        )}
+      </p>
+    </header>
+
+    {data.cover && (
+      <figure class="mt-8">
+        <Image
+          src={data.cover.src}
+          alt={data.cover.alt}
+          widths={[400, 560, 800, 1120]}
+          sizes="(min-width: 592px) 560px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="h-auto w-full rounded-xl"
+        />
+        {data.cover.credit && (
+          <figcaption class="text-muted-foreground mt-2 text-sm">
+            {t.photo}: {data.cover.credit}
+          </figcaption>
+        )}
+      </figure>
+    )}
+
+    {data.disclosure && (
+      <div class="mt-8">
+        <Callout type="disclosure" title={t.disclosure}>
+          <p>{data.disclosure}</p>
+        </Callout>
+      </div>
+    )}
+
+    <div class="prose prose-lg text-[1.1875rem] mt-8 max-w-none">
+      <slot />
+    </div>
+
+    <footer class="border-border mt-12 space-y-6 border-t pt-6">
+      {data.sources && data.sources.length > 0 && (
+        <section>
+          <h2 class="font-semibold">{t.sources}</h2>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
+            {data.sources.map((source) => (
+              <li>
+                <a href={source.url} class="text-link underline">
+                  {source.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {data.tags.length > 0 && (
+        <ul aria-label={t.tags} class="flex flex-wrap gap-2 text-sm">
+          {data.tags.map((tag) => (
+            <li>
+              <a
+                href={tagPath(tag)}
+                class="bg-muted inline-block rounded-full px-3 py-1.5 hover:underline"
+              >
+                {tag}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {data.aiAssisted && <AiNotice author={data.author} lang={data.lang} />}
+    </footer>
+  </article>
+</BaseLayout>

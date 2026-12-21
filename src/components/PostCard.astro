@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { useText } from '@/i18n/ui';
+import { postPath } from '@/lib/paths';
+import type { Post } from '@/lib/posts';
+import PostDate from './PostDate.astro';
+
+interface Props {
+  post: Post;
+  /** Large card for the top of the start page. */
+  featured?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { post, featured = false, headingLevel: Heading = 'h2' } = Astro.props;
+const { title, description, category, cover, publishedAt, lang } = post.data;
+const t = useText(lang);
+---
+
+<article
+  class:list={[
+    'group bg-card border-border relative overflow-hidden rounded-xl border',
+    featured && 'md:grid md:grid-cols-2',
+  ]}
+>
+  <div class:list={['aspect-[16/9]', featured && 'md:aspect-auto md:h-full']}>
+    {cover ? (
+      <Image
+        src={cover.src}
+        alt=""
+        widths={[360, 480, 720, 1000]}
+        sizes={
+          featured
+            ? '(min-width: 1024px) 496px, (min-width: 768px) 50vw, 100vw'
+            : '(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw'
+        }
+        loading={featured ? 'eager' : 'lazy'}
+        fetchpriority={featured ? 'high' : undefined}
+        class="size-full object-cover"
+      />
+    ) : (
+      <div class="bg-brand-gradient size-full" />
+    )}
+  </div>
+  <div class:list={['p-5', featured && 'md:p-8']}>
+    <p class="text-muted-foreground flex flex-wrap gap-x-1.5 text-sm">
+      <span>{t.categories[category].label}</span>
+      <span aria-hidden="true">·</span>
+      <PostDate date={publishedAt} lang={lang} />
+    </p>
+    <Heading
+      class:list={[
+        'mt-2 font-bold tracking-tight text-balance',
+        featured ? 'text-2xl md:text-3xl' : 'text-xl',
+      ]}
+    >
+      {/* The stretched link makes the whole card clickable. */}
+      <a
+        href={postPath(post.data.slug)}
+        class="decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0"
+      >
+        {title}
+      </a>
+    </Heading>
+    <p class="text-muted-foreground mt-2">{description}</p>
+  </div>
+</article>

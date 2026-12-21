@@ -1,0 +1,21 @@
+---
+import Callout from '@/components/Callout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { defaultLang, useText } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const t = useText(defaultLang);
+---
+
+<BaseLayout
+  title={t.privacy}
+  description="How the podtunes blog handles personal data."
+>
+  <PageHeader title={t.privacy} />
+  {/* TODO: replace with the text supplied by Christian before going live. */}
+  <Callout type="note" title="Placeholder">
+    <p>
+      The text for this page is still missing and must be added before launch.
+    </p>
+  </Callout>
+</BaseLayout>

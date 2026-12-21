@@ -1,0 +1,57 @@
+---
+import { useText, type Lang } from '@/i18n/ui';
+import { categories } from '@/lib/categories';
+import { categoryPath, withBase } from '@/lib/paths';
+import ThemeToggle from './ThemeToggle.astro';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useText(lang);
+const items = [
+  ...categories.map((category) => ({
+    href: categoryPath(category),
+    label: t.categories[category].label,
+  })),
+  { href: withBase('archive/'), label: t.archive },
+];
+---
+
+<header class="bg-background/80 border-border z-40 border-b backdrop-blur md:sticky md:top-0">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-1 px-4 py-3">
+    <a
+      href={withBase()}
+      class="flex items-center gap-1.5 text-lg leading-none tracking-tight"
+    >
+      <Wordmark />
+      <span class="text-muted-foreground">blog</span>
+    </a>
+    <nav
+      aria-label={t.mainNav}
+      class="order-last -mx-1.5 flex w-full flex-wrap text-sm font-medium md:order-none md:mx-0 md:w-auto"
+    >
+      {items.map(({ href, label }) => (
+        <a
+          href={href}
+          aria-current={Astro.url.pathname === href ? 'page' : undefined}
+          class="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground px-1.5 py-1.5 transition-colors md:px-2"
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <ThemeToggle lang={lang} />
+      {/* The app lives at the domain root, outside the blog's base path. */}
+      <a
+        href="/"
+        class="bg-primary text-primary-foreground rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition-opacity hover:opacity-90"
+      >
+        {t.openApp}
+      </a>
+    </div>
+  </div>
+</header>

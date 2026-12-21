@@ -1,0 +1,34 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import PostGrid from '@/components/PostGrid.astro';
+import { defaultLang, useText } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { categories, type Category } from '@/lib/categories';
+import { getPosts, type Post } from '@/lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return categories.map((category) => ({
+    params: { category },
+    props: {
+      category,
+      posts: posts.filter((post) => post.data.category === category),
+    },
+  }));
+}
+
+interface Props {
+  category: Category;
+  posts: Post[];
+}
+
+const { category, posts } = Astro.props;
+const lang = defaultLang;
+const t = useText(lang);
+const { label, description } = t.categories[category];
+---
+
+<BaseLayout title={label} description={description} lang={lang}>
+  <PageHeader eyebrow={t.category} title={label} description={description} />
+  <PostGrid posts={posts} lang={lang} />
+</BaseLayout>
