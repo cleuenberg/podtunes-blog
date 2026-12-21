@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { withBase } from '@/lib/paths';
+---
+
+<BaseLayout
+  title="podtunes blog"
+  description="Stories, guides and data from the world of Value4Value music."
+>
+  <main class="mx-auto max-w-2xl px-6 py-24">
+    <div class="bg-brand-gradient mb-8 h-1 w-24 rounded-full"></div>
+    <h1 class="text-4xl">
+      <a href={withBase()}>
+        <span class="font-bold">pod</span>tunes blog
+      </a>
+    </h1>
+    <p class="text-muted-foreground mt-4">Coming soon.</p>
+  </main>
+</BaseLayout>
