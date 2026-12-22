@@ -22,7 +22,32 @@ Music embeds need a [Podcast Index](https://api.podcastindex.org) API key: copy 
 
 ## Checks
 
-`pnpm verify` runs everything CI runs on each pull request: Prettier, ESLint, `astro check` and the build.
+`pnpm verify` runs the quick checks: Prettier, ESLint, `astro check`, the build, a check of the built
+files (`pnpm check:build`: canonical URLs, broken links, sitemap, feeds, JSON-LD) and the Worker tests.
+
+CI also runs these, after a build:
+
+| Command           | What it does                                                          |
+| ----------------- | --------------------------------------------------------------------- |
+| `pnpm lighthouse` | Lighthouse CI on the production build, fails below the set scores     |
+| `pnpm test:e2e`   | Playwright smoke tests (run `pnpm exec playwright install chromium`)  |
+| `pnpm serve:dist` | Serves `dist/` like Cloudflare Pages at <http://localhost:4400/blog/> |
+
+## Deployment
+
+The build writes the site to `dist/blog/`, plus `_headers` and `_redirects` for Cloudflare Pages in
+`dist/`. Pages builds `main` for production and every other branch as a preview, with drafts and
+`noindex`. A Cloudflare Worker (`worker/`) serves it at `podtunes.app/blog`. Setup steps:
+[docs/setup-cloudflare.md](docs/setup-cloudflare.md) (German). The Worker is deployed by hand
+with the "Deploy Worker" workflow.
+
+### Search engines
+
+After the launch, set up [Google Search Console](https://search.google.com/search-console) for
+podtunes.app as a **domain property** (verified with a DNS TXT record in Cloudflare), so it covers
+the app and the blog. Then submit `https://podtunes.app/blog/sitemap-index.xml` under
+**Sitemaps**. The app's `robots.txt` also points to it (see
+[docs/lovable-prompt.md](docs/lovable-prompt.md)).
 
 ## Project docs
 

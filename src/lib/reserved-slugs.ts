@@ -8,6 +8,7 @@ export const reservedSlugs = new Set([
   'imprint',
   'keystatic',
   'keystatic-api',
+  'og',
   'privacy',
   'rss',
   'tag',

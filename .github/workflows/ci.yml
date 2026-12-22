@@ -16,7 +16,7 @@ jobs:
   verify:
     name: Lint, check, build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       ASTRO_TELEMETRY_DISABLED: 1
     steps:
@@ -31,9 +31,16 @@ jobs:
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm check
+      - run: pnpm test:worker
       - run: pnpm build
+      - run: pnpm check:build
+      - name: Lighthouse (production build)
+        run: pnpm lighthouse
       # Production skips drafts, so render them here to catch broken articles.
       - name: Build including drafts
-        run: pnpm build
+        run: pnpm build && pnpm check:build
         env:
           SHOW_DRAFTS: 'true'
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Smoke tests (build including drafts)
+        run: pnpm test:e2e

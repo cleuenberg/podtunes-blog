@@ -6,3 +6,6 @@ PLAN.md
 
 # Written by the Keystatic editor, which has its own Markdown style
 src/content/
+.lighthouseci
+test-results
+playwright-report

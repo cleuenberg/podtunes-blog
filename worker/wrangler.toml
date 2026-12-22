@@ -1,0 +1,16 @@
+# Cloudflare Worker that serves the blog at podtunes.app/blog.
+# Deploy only as described in docs/setup-cloudflare.md: the first deploy
+# activates the route below.
+name = "podtunes-blog-proxy"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+routes = [{ pattern = "podtunes.app/blog*", zone_name = "podtunes.app" }]
+
+[vars]
+UPSTREAM_HOST = "podtunes-blog.pages.dev"
+
+[observability]
+enabled = true

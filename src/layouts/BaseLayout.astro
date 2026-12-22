@@ -2,21 +2,14 @@
 import '@/styles/global.css';
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
+import Seo, { type SeoProps } from '@/components/Seo.astro';
 import { defaultLang, useText, type Lang } from '@/i18n/ui';
 import { withBase } from '@/lib/paths';
 
-interface Props {
-  /** Page title without the blog name. Leave out on the start page. */
-  title?: string;
-  description: string;
-  lang?: Lang;
-  /** Keeps unpublished articles out of search engines. */
-  noindex?: boolean;
-}
+type Props = Omit<SeoProps, 'lang'> & { lang?: Lang };
 
-const { title, description, lang = defaultLang, noindex = false } = Astro.props;
+const { lang = defaultLang, ...seo } = Astro.props;
 const t = useText(lang);
-const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -24,10 +17,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title} – ${t.blogTitle}` : t.blogTitle}</title>
-    <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={canonical} />
+    <Seo {...seo} lang={lang} />
     <link rel="icon" href={withBase('favicon.png')} type="image/png" />
     <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
     {/* Runs before the first paint so the light theme does not flash dark. */}
