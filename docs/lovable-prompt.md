@@ -1,10 +1,40 @@
-# Prompt für Lovable (podtunes-App)
+# Prompts für Lovable (podtunes-App)
 
-Diesen Prompt schickst du selbst an Lovable, **bevor** du die Worker-Route aktivierst
+Diese Prompts schickst du selbst an Lovable, **bevor** du die Worker-Route aktivierst
 (Schritt 7 in [setup-cloudflare.md](setup-cloudflare.md)).
 
+## 1. Impressum und Datenschutz
+
+Die Seiten liegen in der App und gelten auch für den Blog. Der Footer des Blogs verlinkt auf
+`/imprint` und `/privacy`, die Pfade müssen also genau so heißen.
+
+```
+Bitte lege zwei Seiten an: /imprint und /privacy.
+Sie gelten für die App und für den Blog unter podtunes.app/blog.
+
+1. Beide Seiten nur auf Englisch, mit den Titeln „Imprint“ und „Privacy Policy“.
+   Verlinke sie auf jeder Seite gut sichtbar (Footer oder Menü) und nimm sie in die
+   Sitemap auf. Inhaltlich gelten deutsches Recht (§ 5 DDG) und die DSGVO.
+2. Setze für Name, Anschrift und Kontakt deutlich markierte Platzhalter ein.
+   Erfinde keine Angaben.
+3. Prüfe für die Datenschutzerklärung zuerst im Code, welche Daten die App wirklich
+   verarbeitet: Server und Datenbank, Browser-Speicher, Cookies, Wallet-Verbindung (NWC),
+   Boosts, Nostr, Feedback-Funktion, Audio und Bilder von fremden Servern, Podcast Index
+   und weitere externe Dienste. Beschreibe nur, was es wirklich gibt, und liste mir auf,
+   was du gefunden hast.
+4. Ergänze einen Abschnitt zum Blog: Hosting über Cloudflare (Server-Logs mit IP-Adresse),
+   Audio von fremden Servern erst nach Klick auf Play (je nach Feed auch über OP3),
+   Hell/Dunkel-Einstellung nur im Browser gespeichert, keine Tracker.
+
+Ändere sonst nichts.
+```
+
+Danach die Platzhalter ersetzen und die Texte prüfen lassen. Der Entwurf ist keine Rechtsberatung.
+
+## 2. Blog anbinden
+
 Stand 21.12.2026: Die App hat keinen Service Worker (`/sw.js` liefert 404, kein PWA-Plugin in
-`package.json`), nur ein Web-App-Manifest. Punkt 1 ist deshalb vermutlich schnell erledigt,
+`package.json`), nur ein Web-App-Manifest. Punkt 1 im Prompt ist deshalb vermutlich schnell erledigt,
 bleibt aber drin, falls Lovable inzwischen einen eingebaut hat.
 `public/robots.txt` gibt es bereits.
 
@@ -33,3 +63,5 @@ Bitte:
 - In der App auf „Blog“ klicken: Solange der Worker noch nicht aktiv ist, zeigt podtunes.app
   unter `/blog/` noch nicht den Blog. Das ist bis Schritt 7 richtig.
 - `https://podtunes.app/robots.txt` enthält die Sitemap-Zeile.
+- `https://podtunes.app/imprint` und `https://podtunes.app/privacy` laden und enthalten keine
+  Platzhalter mehr.

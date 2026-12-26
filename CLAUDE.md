@@ -67,6 +67,9 @@ Der vollständige Plan steht in `PLAN.md`; bei Details gilt der Plan.
 - **SEO:** Meta-Tags, Open Graph und JSON-LD in `src/components/Seo.astro`, Props über `BaseLayout`.
   Canonical-URLs zeigen immer auf `https://podtunes.app/blog/…`. OG-Bilder entstehen beim Build
   (`src/pages/og/[slug].png.ts`, Satori). Feeds enthalten nie Entwürfe. `robots.txt` gehört der App.
+- **Rechtsseiten:** Impressum und Datenschutz liegen in der App (`/imprint`, `/privacy`, nur Englisch) und
+  gelten auch für den Blog. Der Footer verlinkt dorthin. Verarbeitet der Blog neue Daten (Dienste,
+  Speicher, Einbettungen), Christian darauf hinweisen, damit die Datenschutzerklärung angepasst wird.
 - **Seiten:** Artikel liegen unter `/blog/<slug>/`. Neue feste Seiten auf oberster Ebene in
   `reservedSlugs` (`src/lib/reserved-slugs.ts`) eintragen. Artikel immer über `getPosts()` laden, nie direkt.
 

@@ -72,10 +72,10 @@ Falls der Build an pnpm scheitert (alte Version erkannt): Build command auf
 `npx -y pnpm@12.30.1 install --frozen-lockfile && npx -y pnpm@12.30.1 build` setzen und die
 Variable `SKIP_DEPENDENCY_INSTALL` mit Wert `1` ergänzen.
 
-## 3. Prompt an Lovable
+## 3. Prompts an Lovable
 
-Den Prompt aus [lovable-prompt.md](lovable-prompt.md) an Lovable schicken und das Ergebnis in der
-Vorschau prüfen. Den Blog-Link am besten erst kurz vor Schritt 7 veröffentlichen, bis dahin führt
+Beide Prompts aus [lovable-prompt.md](lovable-prompt.md) an Lovable schicken und das Ergebnis in der
+Vorschau prüfen: Rechtsseiten und Anbindung des Blogs. Den Blog-Link am besten erst kurz vor Schritt 7 veröffentlichen, bis dahin führt
 er ins Leere.
 
 ## 4. Domain in Lovable neu verbinden
@@ -132,7 +132,9 @@ mit den Angaben in Lovable vergleichen.
 
 ## 7. Worker ausspielen
 
-1. Die Änderungen aus Schritt 3 in Lovable veröffentlichen.
+1. Die Änderungen aus Schritt 3 in Lovable veröffentlichen. `https://podtunes.app/imprint` und
+   `https://podtunes.app/privacy` müssen fertig und ohne Platzhalter sein: Der Blog verlinkt darauf,
+   und ab hier ist er öffentlich.
 2. **API-Token anlegen:** Cloudflare → **My Profile → API Tokens → Create Token** → Vorlage
    **„Edit Cloudflare Workers“**. Unter _Account Resources_ nur dein Konto, unter
    _Zone Resources_ nur **podtunes.app**. Token kopieren.
@@ -152,6 +154,10 @@ mit den Angaben in Lovable vergleichen.
       `curl -sI https://podtunes.app/blog/ | grep -i robots` gibt nichts aus.
 - [ ] `https://podtunes.app/blog/rss.xml` und `https://podtunes.app/blog/sitemap-index.xml`
       laden. Feed prüfen mit https://validator.w3.org/feed/.
+- [ ] Impressum und Datenschutz im Footer des Blogs öffnen die Seiten der App.
+- [ ] Der Blog setzt keine Cookies: `curl -sI https://podtunes.app/blog/ | grep -i set-cookie` gibt
+      nichts aus. Erscheint `__cf_bm`, in Cloudflare unter **Security → Bots** den **Bot Fight Mode**
+      ausschalten.
 - [ ] App unter `/`, `/g/<feedGuid>` und einer Künstlerseite funktioniert unverändert.
 - [ ] Einen Artikel teilen, etwa in einem Nostr-Client oder mit https://www.opengraph.xyz:
       Vorschaubild erscheint.
