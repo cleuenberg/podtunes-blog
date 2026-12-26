@@ -12,5 +12,6 @@ routes = [{ pattern = "podtunes.app/blog*", zone_name = "podtunes.app" }]
 [vars]
 UPSTREAM_HOST = "podtunes-blog.pages.dev"
 
+# No request logs: the blog stores no visitor data it does not need.
 [observability]
-enabled = true
+enabled = false

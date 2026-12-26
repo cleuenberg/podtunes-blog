@@ -1,6 +1,7 @@
 ---
 import { useText, type Lang } from '@/i18n/ui';
 import { withBase } from '@/lib/paths';
+import { SITE_URL } from '@/lib/site';
 import Wordmark from './Wordmark.astro';
 
 interface Props {
@@ -8,10 +9,12 @@ interface Props {
 }
 
 const t = useText(Astro.props.lang);
+// The legal pages of the app also cover the blog. Absolute links, so they work
+// on previews and in development too.
 const items = [
   { href: withBase('archive/'), label: t.archive },
-  { href: withBase('imprint/'), label: t.imprint },
-  { href: withBase('privacy/'), label: t.privacy },
+  { href: `${SITE_URL}/imprint`, label: t.imprint },
+  { href: `${SITE_URL}/privacy`, label: t.privacy },
 ];
 ---
 
