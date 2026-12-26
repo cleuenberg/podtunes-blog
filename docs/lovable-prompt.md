@@ -1,7 +1,7 @@
 # Prompt für Lovable (podtunes-App)
 
 Diesen Prompt schickst du selbst an Lovable, **bevor** du die Worker-Route aktivierst
-(Schritt 6 in [setup-cloudflare.md](setup-cloudflare.md)).
+(Schritt 7 in [setup-cloudflare.md](setup-cloudflare.md)).
 
 Stand 21.12.2026: Die App hat keinen Service Worker (`/sw.js` liefert 404, kein PWA-Plugin in
 `package.json`), nur ein Web-App-Manifest. Punkt 1 ist deshalb vermutlich schnell erledigt,
@@ -31,5 +31,5 @@ Bitte:
 ## Danach prüfen
 
 - In der App auf „Blog“ klicken: Solange der Worker noch nicht aktiv ist, zeigt podtunes.app
-  unter `/blog/` die 404-Seite der App. Das ist bis Schritt 6 richtig.
+  unter `/blog/` noch nicht den Blog. Das ist bis Schritt 7 richtig.
 - `https://podtunes.app/robots.txt` enthält die Sitemap-Zeile.
