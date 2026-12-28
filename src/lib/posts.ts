@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { defaultLang, type Lang } from '@/i18n/ui';
-import { slugify } from './paths';
+import { slugify } from './slugify';
 import { reservedSlugs } from './reserved-slugs';
 
 export type Post = CollectionEntry<'posts'>;
