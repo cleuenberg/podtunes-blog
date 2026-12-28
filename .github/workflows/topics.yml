@@ -1,0 +1,54 @@
+name: Topic ideas
+
+# Collects topic ideas every Monday and opens one issue with them. Writes no
+# articles. Needs the repository secrets PODCAST_INDEX_KEY and
+# PODCAST_INDEX_SECRET, see docs/editorial-workflow.md.
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: topics
+  cancel-in-progress: false
+
+jobs:
+  topics:
+    name: Collect topic ideas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Make sure the labels exist
+        run: |
+          gh label create themenvorschlag --color 5319e7 --description 'Wöchentliche Themenvorschläge' --force
+          gh label create entwurf --color 0e8a16 --description 'Claude schreibt einen Artikelentwurf' --force
+      - name: Load earlier suggestions
+        run: gh issue list --label themenvorschlag --state all --limit 12 --json title,body > "$RUNNER_TEMP/previous.json"
+      # The scripts only use Node itself, so there is nothing to install.
+      - name: Collect
+        run: node scripts/research.ts --previous "$RUNNER_TEMP/previous.json" --out "$RUNNER_TEMP/ideas.md"
+        env:
+          PODCAST_INDEX_KEY: ${{ secrets.PODCAST_INDEX_KEY }}
+          PODCAST_INDEX_SECRET: ${{ secrets.PODCAST_INDEX_SECRET }}
+      - name: Open the issue
+        run: |
+          title=$(head -n 1 "$RUNNER_TEMP/ideas.md" | sed 's/^# //')
+          if jq -e --arg title "$title" 'any(.title == $title)' "$RUNNER_TEMP/previous.json" > /dev/null; then
+            echo "There already is an issue \"$title\"."
+            exit 0
+          fi
+          tail -n +3 "$RUNNER_TEMP/ideas.md" > "$RUNNER_TEMP/body.md"
+          gh issue create --title "$title" --label themenvorschlag --body-file "$RUNNER_TEMP/body.md"

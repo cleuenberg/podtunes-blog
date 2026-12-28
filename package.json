@@ -15,7 +15,10 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "verify": "pnpm format:check && pnpm lint && pnpm check && pnpm build && pnpm check:build && pnpm test:worker",
+    "verify": "pnpm format:check && pnpm lint && pnpm check:articles && pnpm test:scripts && pnpm check && pnpm build && pnpm check:build && pnpm test:worker",
+    "check:articles": "node scripts/check-articles.ts",
+    "research": "node --env-file-if-exists=.env scripts/research.ts",
+    "test:scripts": "node --test \"scripts/test/*.test.ts\"",
     "test:worker": "node --test \"worker/test/*.test.js\"",
     "test:e2e": "playwright test",
     "lighthouse": "lhci autorun",
@@ -55,9 +58,11 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "satteri": "^0.11.7",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.4",
-    "wrangler": "^4.176.0"
+    "wrangler": "^4.176.0",
+    "yaml": "^2.9.1"
   }
 }
