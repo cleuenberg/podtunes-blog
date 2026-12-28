@@ -29,6 +29,12 @@ in `src/content/posts/`.
 - Kundig, freundlich, zugänglich. Nicht werblich, keine Superlative ohne Beleg.
 - Kurze Sätze, konkrete Angaben (Namen, Zahlen, Daten) statt Floskeln.
 - Fachbegriffe beim ersten Mal in einem Halbsatz erklären: Value4Value, boost, sats, feed, Nostr.
+- Quellen einmal nennen, nicht in jedem Satz „according to the feed“. Auch `description` handelt vom
+  Thema, nicht vom Feed.
+- Jeder Satz sagt etwas Neues. Keine Füllsätze wie „The title track is the second song“.
+- Den interessantesten belegten Punkt nach vorn stellen. Beschreibungen der einzelnen Titel mitlesen,
+  dort stehen oft Einflüsse und Entstehung.
+- Album, EP oder Single so nennen, wie es der Feed tut. Widerspricht er sich, `TODO: album or EP?`.
 - Vermeiden: „dive into“, „game changer“, „in today's world“, rhetorische Fragen in Serie,
   Gedankenstriche als Stilmittel, Zusammenfassungen, die nur wiederholen.
 - US-Schreibweise. Songtitel in Anführungszeichen, Albumtitel ebenso.
@@ -36,18 +42,18 @@ in `src/content/posts/`.
 
 ## Frontmatter
 
-| Feld          | Regel                                                                       |
-| ------------- | --------------------------------------------------------------------------- |
-| `title`       | konkret, höchstens etwa 60 Zeichen                                          |
-| `description` | höchstens 160 Zeichen, sagt, was man erfährt                                |
-| `category`    | `artists`, `albums`, `scene`, `guides` oder `inside`                        |
-| `tags`        | 2 bis 4, vorhandene Tags bevorzugen                                         |
-| `lang`        | `en`                                                                        |
-| `status`      | im Entwurf immer `draft`. Nur Christian setzt `published` und `publishedAt` |
-| `aiAssisted`  | im Entwurf immer `true`                                                     |
-| `cover`       | im Entwurf weglassen, Christian wählt das Bild                              |
-| `artists`     | Name und `feedGuid`, `npub` nur aus einer verlässlichen Quelle              |
-| `sources`     | alle benutzten Quellen mit `title` und `url`                                |
+| Feld          | Regel                                                                           |
+| ------------- | ------------------------------------------------------------------------------- |
+| `title`       | konkret, höchstens etwa 60 Zeichen                                              |
+| `description` | höchstens 160 Zeichen, sagt, was man erfährt                                    |
+| `category`    | `artists`, `albums`, `scene`, `guides` oder `inside`                            |
+| `tags`        | 2 bis 4, vorhandene Tags bevorzugen                                             |
+| `lang`        | `en`                                                                            |
+| `status`      | im Entwurf immer `draft`. Nur Christian setzt `published` und `publishedAt`     |
+| `aiAssisted`  | im Entwurf immer `true`                                                         |
+| `cover`       | im Entwurf weglassen, Christian wählt das Bild                                  |
+| `artists`     | Name und `feedGuid`, `npub`, wenn er im Feed oder auf der eigenen Website steht |
+| `sources`     | alle benutzten Quellen mit `title` und `url`                                    |
 
 Der Dateiname ist die Adresse: `src/content/posts/<kurzer-slug>.mdx`, nur Kleinbuchstaben, Ziffern
 und Bindestriche.

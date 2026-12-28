@@ -86,6 +86,9 @@ nicht überschrieben.
 
 ## Überarbeiten
 
+GitHub hält die CI bei automatisch erstellten Pull Requests an. Klicke im Pull Request unten auf
+**Approve workflows to run**. Ohne grüne CI lässt er sich nicht mergen.
+
 - **Auf GitHub:** im Pull Request unter „Files changed“ die Datei über „…“ → „Edit file“ öffnen.
 - **Im Editor:** lokal in den Branch wechseln und Keystatic öffnen, siehe [editor.md](editor.md).
 

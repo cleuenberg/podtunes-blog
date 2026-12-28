@@ -21,6 +21,7 @@ export interface Feed {
 export interface Episode {
   title: string;
   guid: string;
+  description?: string;
   datePublished?: number;
   duration?: number;
 }
@@ -53,7 +54,7 @@ export async function feedByGuid(guid: string): Promise<Feed | undefined> {
 export async function episodesOf(guid: string): Promise<Episode[]> {
   const response = await podcastIndexGet<{ items?: Episode[] }>(
     '/episodes/bypodcastguid',
-    { guid, max: '200' },
+    { guid, max: '200', fulltext: '' },
   );
   return response?.items ?? [];
 }

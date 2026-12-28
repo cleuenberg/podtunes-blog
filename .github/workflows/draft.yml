@@ -100,7 +100,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      actions: write # start CI
       contents: write # push the branch
       issues: write # comment on the request
       pull-requests: write
@@ -155,6 +154,8 @@ jobs:
           cat > "$RUNNER_TEMP/body.md" <<BODY
           KI-Entwurf zu #$ISSUE. Er ist mit \`status: draft\` nur in der Vorschau sichtbar, Cloudflare verlinkt sie unten.
 
+          **CI starten:** GitHub hält sie bei automatisch erstellten Pull Requests an. Unten auf „Approve workflows to run“ klicken. Ohne grüne CI lässt sich der Pull Request nicht mergen.
+
           Vor der Veröffentlichung:
 
           - [ ] Musik selbst gehört, Wertungen selbst geschrieben, alle \`TODO\` erledigt
@@ -170,7 +171,6 @@ jobs:
           else
             gh issue comment "$ISSUE" --body "Der Entwurf liegt im Branch \`$branch\`, der Pull Request ließ sich nicht öffnen. [Selbst öffnen]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$branch?expand=1) und in den Einstellungen „Allow GitHub Actions to create and approve pull requests“ prüfen."
           fi
-          gh workflow run ci.yml --ref "$branch"
 
   report:
     name: Report a failure

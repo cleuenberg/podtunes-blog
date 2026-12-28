@@ -77,6 +77,7 @@ for (const guid of guids) {
     tracks: episodes.map((episode) => ({
       itemGuid: episode.guid,
       title: episode.title,
+      description: text(episode.description).slice(0, 600) || undefined,
       published: day(episode.datePublished),
       seconds: episode.duration,
     })),
