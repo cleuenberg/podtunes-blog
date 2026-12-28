@@ -25,13 +25,19 @@ nicht hinein.
 GitHub → Repo `podtunes-blog` → **Settings → Secrets and variables → Actions → New repository
 secret**. Drei Einträge:
 
-| Name                      | Wert                                                |
-| ------------------------- | --------------------------------------------------- |
-| `PODCAST_INDEX_KEY`       | wie in deiner lokalen `.env`                        |
-| `PODCAST_INDEX_SECRET`    | wie in deiner lokalen `.env`                        |
-| `CLAUDE_CODE_OAUTH_TOKEN` | Ausgabe von `claude setup-token` in deinem Terminal |
+| Name                      | Wert                         |
+| ------------------------- | ---------------------------- |
+| `PODCAST_INDEX_KEY`       | wie in deiner lokalen `.env` |
+| `PODCAST_INDEX_SECRET`    | wie in deiner lokalen `.env` |
+| `CLAUDE_CODE_OAUTH_TOKEN` | Token aus dem Befehl unten   |
 
-`claude setup-token` öffnet den Browser zur Anmeldung mit deinem Claude-Abo und zeigt danach das
+Das Token für Claude erzeugst du im Terminal, ohne etwas dauerhaft zu installieren:
+
+```bash
+npx @anthropic-ai/claude-code setup-token
+```
+
+Der Befehl öffnet den Browser zur Anmeldung mit deinem Claude-Abo und zeigt danach das
 Token. Es ist wie ein Passwort zu behandeln und läuft irgendwann ab. Schlägt der Entwurf mit einem
 Anmeldefehler fehl, ein neues erzeugen und das Secret ersetzen. Entwürfe zählen auf das
 Nutzungslimit deines Abos.
