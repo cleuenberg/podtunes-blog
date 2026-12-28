@@ -4,7 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
-  # Started by draft.yml: pull requests opened by a workflow do not run CI.
+  # By hand, for a branch without a pull request. Such a run does not count as
+  # the required check of a pull request.
   workflow_dispatch:
 
 permissions:
