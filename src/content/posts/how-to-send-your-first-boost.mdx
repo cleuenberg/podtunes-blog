@@ -1,0 +1,86 @@
+---
+title: How to send your first boost
+description: >-
+  A boost sends a few sats straight to the artist you are listening to. Here is
+  how to connect a wallet to podtunes, send one and stay in control.
+status: published
+publishedAt: 2026-12-28
+category: guides
+tags:
+  - Value4Value
+  - Boosts
+  - Lightning
+lang: en
+aiAssisted: true
+cover:
+  src: ../../assets/posts/how-to-send-your-first-boost/cover/src.jpg
+  alt: >-
+    Illustration of a phone playing music on podtunes, with coins flying from
+    its Boost button to a microphone
+artists: []
+sources:
+  - title: About podtunes
+    url: https://podtunes.app/about
+  - title: Nostr Wallet Connect
+    url: https://nwc.dev
+---
+You are listening to a song on podtunes and you want to give something back to the person who made it. That is what the Boost button is for. A boost is a small payment that goes straight from your wallet to the artist, with a message if you like.
+
+The first one takes a few minutes, because you need a wallet. After that, it is a matter of seconds.
+
+## What happens to your money
+
+Boosts are paid in sats, the smallest unit of Bitcoin, over the Lightning network. One bitcoin is 100 million sats, so a boost of 100 or 500 sats is a small amount.
+
+The artist's music feed says who gets paid and in which shares. That can be one person, or a whole band plus the producer. podtunes reads this list and your wallet pays everyone on it directly. The money never passes through us and we don't take a cut of it. If a boost has several recipients, you can open the list and see each share before you pay.
+
+## Step 1: Get a wallet
+
+You need a Lightning wallet with a few sats in it. The most convenient kind supports Nostr Wallet Connect, or NWC for short. It lets an app ask your wallet to make a payment, within limits that you set. [Alby Hub](https://albyhub.com), Primal and Coinos are three wallets that offer it.
+
+They work quite differently. Alby Hub is a wallet that you run yourself, while others are ready to use after signing up. Whichever you choose, start with an amount you would be happy to give away.
+
+<Callout type="note" title="No wallet connection? You can still boost">
+  podtunes then shows you a Lightning invoice as a QR code, which you can pay with any Lightning wallet. This works for artists who have a Lightning address in their feed.
+</Callout>
+
+## Step 2: Connect it to podtunes
+
+Open any release and press **Boost**, the button with the yellow lightning bolt. Then choose **Connect your wallet for one-tap boosts**. There are two ways to continue:
+
+* **Alby Hub:** enter the address of your hub. It opens with a suggested budget of 10,000 sats per month, which you can change before you confirm.
+* **Other wallet (NWC):** create a new connection in your wallet, copy its connection secret and paste it into podtunes.
+
+Treat the connection secret like a password, because it allows payments from your wallet. podtunes stores it only on your device. The budget you set in your wallet is the hard limit for what can be spent, and you can disconnect at any time.
+
+If you already use a browser extension that supports WebLN, such as the one from Alby, you can skip this step. podtunes finds it by itself.
+
+## Step 3: Send your boost
+
+1. Go to a release or an artist you like and press **Boost**. You will also find the button in the player.
+2. Pick 100, 500, 2,100 or 5,000 sats, or type your own amount.
+3. Add your name and a message if you want to. Both are optional, and the artist receives them with the payment.
+4. Press **Send**.
+
+podtunes then tells you how many of the recipients were paid.
+
+You can also share your boost publicly on Nostr, using your own Nostr identity. This is off unless you tick the box. Shared boosts appear on the release page, along with boosts from Fountain and other apps.
+
+## Pay while you listen
+
+Instead of single boosts, you can stream sats. Tap the radio icon in the player, switch it on and choose between 5 and 100 sats per minute. You only pay for minutes you actually listen, and payments start after the first full minute. Streaming is off by default and needs a wallet connected through NWC.
+
+## If something goes wrong
+
+* **There is no Boost button:** the feed has no payment details, so there is nobody to pay. Almost all releases on podtunes have them.
+* **"Method not supported" or a keysend error:** many artists are paid with a method called keysend, which not every wallet offers. Alby Hub does.
+* **The budget is used up:** raise it in the connection settings of your wallet.
+* **The amount is too small:** if a boost is split between many people, each share has to be at least one sat. Try a higher amount.
+
+Still stuck? [Send us a message](https://podtunes.app/feedback) and tell us which wallet you use.
+
+## No Bitcoin? No problem
+
+Some artists also link to a donation page in their feed, for example on PayPal or a similar service. If they do, you will see a green **Donate** button with a heart and handshake icon next to Boost on their release or artist page. It takes you to the page the artist has chosen, and you don't need a Lightning wallet for it. Of course, that is just as good a way to support them.
+
+Now all you need is a song. The [podtunes charts](https://podtunes.app/charts) are a good place to find one.

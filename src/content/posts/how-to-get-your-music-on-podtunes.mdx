@@ -1,0 +1,90 @@
+---
+title: How to get your music on podtunes
+description: >-
+  podtunes has no upload form. You publish your own music feed and we pick it
+  up. Here is how to build one, get paid and get listed.
+status: published
+publishedAt: 2026-12-28
+category: guides
+tags:
+  - Artists
+  - Value4Value
+  - RSS
+lang: en
+aiAssisted: true
+cover:
+  src: ../../assets/posts/how-to-get-your-music-on-podtunes/cover/src.jpg
+  alt: >-
+    Illustration of a music keyboard and a feed file, with music notes traveling
+    from the file to a phone that plays the song on podtunes
+artists: []
+sources:
+  - title: For Artists – podtunes
+    url: https://podtunes.app/for-artists
+  - title: Demu Feed Template
+    url: https://github.com/de-mu/demu-feed-template
+  - title: How the podtunes chart works
+    url: https://podtunes.app/how-the-charts-work
+---
+There is no upload button on podtunes, and that is on purpose. Your music stays on a server you choose. You describe it in a feed, a small text file on the web, and podtunes and other music apps read it from there.
+
+This means more work than filling in a form. In return, nobody has to approve your release, the audio stays in your hands and listeners can pay you directly.
+
+## What you need
+
+* your finished songs as audio files, for example MP3
+* a square cover image
+* web space where the files are publicly available at a permanent address
+* a Lightning address or wallet, if you want to receive boosts
+
+## Step 1: Put your files online
+
+Upload the songs and the cover to your web space and note the address of each file. podtunes never copies your audio. Every play streams the file from your server, so the addresses should not change later.
+
+## Step 2: Build your feed
+
+A music feed is an RSS file, the same technology that podcasts use. You don't have to start from scratch. The free [Demu Feed Template](https://github.com/de-mu/demu-feed-template) is a complete example for an album, and one version explains every line with comments. Replace the example details with your own and keep an eye on these points:
+
+* **Medium:** `<podcast:medium>music</podcast:medium>` tells apps that this is music and not a podcast. Without it, podtunes won't find you.
+* **IDs:** the feed needs its own `podcast:guid`, and every song needs a `guid` that never changes. Don't keep the ones from the template.
+* **Genre:** "Music" alone doesn't count as a genre. Add a specific one, such as "Rock", as a category or keyword.
+* **Payments:** the template contains example recipients and a small share for its author. Check every entry before you publish.
+
+## Step 3: Decide who gets paid
+
+The value block in your feed lists everyone who receives a share when a listener sends a boost. You can split payments between band members, a producer or anyone else involved. podtunes doesn't handle the money. It goes directly from the listener's wallet to the people on your list.
+
+If you are not sure what listeners see on their side, read our guide [How to send your first boost](https://podtunes.app/blog/how-to-send-your-first-boost/).
+
+## Step 4: Name the people behind the song
+
+Credits take only a few lines, but most releases on podtunes don't have any yet:
+
+```xml
+<podcast:person role="guitarist">Jane Example</podcast:person>
+<podcast:person role="producer">John Example</podcast:person>
+```
+
+Musicians appear under "Featuring" and everyone else under "Credits". If someone has an artist profile on podtunes, the name links to it, and your release shows up on their page too. For this to work, spell the name exactly as it appears there.
+
+If you used AI to make the music, say so in the feed. The [For Artists page](https://podtunes.app/for-artists) shows the tag for this, along with the details for profile pictures and genres.
+
+## Step 5: Publish and get listed
+
+1. Upload the finished feed file to your web space.
+2. Add its address to the [Podcast Index](https://podcastindex.org/add), the open directory that podtunes and many other apps use.
+3. Wait for our next scan. podtunes checks the index regularly and adds new music feeds by itself.
+
+Are you planning a release date? Set it in the feed. podtunes keeps releases with a future date out of search, new releases and charts until that day.
+
+If your music doesn't show up or you have changed something important, [let us know](https://podtunes.app/feedback).
+
+## Too technical? We are working on it
+
+We know that editing a feed by hand is not for everyone. That is why we are currently developing podtunes Studio, a service that guides you through your first release and hosts your music. If you already have a feed somewhere else, you will be able to move it over, but you won't have to. We will tell you more here on the blog when it is ready.
+
+## After the release
+
+Every Friday, podtunes publishes charts based on boosts, downloads and how new a release is. Downloads can only be counted if your feed uses [OP3](https://op3.dev), a free and open statistics service. You can read the details in [How the chart works](https://podtunes.app/how-the-charts-work).
+
+And if there is a story behind your release, [tell us about it](https://podtunes.app/feedback). We are always looking for artists to write about.
