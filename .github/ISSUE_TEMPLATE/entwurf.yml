@@ -1,0 +1,29 @@
+name: Artikelentwurf anfordern
+description: Claude schreibt daraus einen Entwurf als Pull Request (nur für Christian).
+title: 'Entwurf: '
+labels: [entwurf]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kategorie
+      options: [artists, albums, scene, guides, inside]
+    validations:
+      required: true
+  - type: textarea
+    id: topic
+    attributes:
+      label: Thema
+      description: Worum geht es, und was soll der Artikel leisten?
+    validations:
+      required: true
+  - type: textarea
+    id: feeds
+    attributes:
+      label: Feeds
+      description: Feed-GUIDs, eine pro Zeile (höchstens 10).
+  - type: textarea
+    id: notes
+    attributes:
+      label: Hinweise für den Entwurf
+      description: Quellen, Blickwinkel, eigene Eindrücke. Das Issue ist öffentlich.

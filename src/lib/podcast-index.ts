@@ -14,7 +14,7 @@ const API = 'https://api.podcastindex.org/api/1.0';
 const USER_AGENT = 'podtunes-blog/1.0 (+https://podtunes.app/blog/)';
 
 const env = (name: string): string | undefined =>
-  (import.meta.env[name] as string | undefined) || process.env[name];
+  (import.meta.env?.[name] as string | undefined) || process.env[name];
 
 const cacheDir = path.resolve(
   env('PODCAST_INDEX_CACHE_DIR') ?? '.cache/podcast-index',
