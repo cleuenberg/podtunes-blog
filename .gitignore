@@ -21,3 +21,7 @@ playwright-report/
 
 # Working files of the draft workflow
 .draft/
+
+# Connection to the Nostr signer app, and generated social texts
+.nostr/
+social/

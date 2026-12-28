@@ -3,13 +3,14 @@
 Von der Idee bis zum Artikel. Nichts davon veröffentlicht etwas von selbst: Ein Artikel geht erst
 online, wenn du `status: published` setzt und den Pull Request mergst.
 
-| Schritt          | Wer             | Was passiert                                                        |
-| ---------------- | --------------- | ------------------------------------------------------------------- |
-| 1. Vorschläge    | GitHub, montags | Ein Issue „Themenvorschläge KW xx“ mit 5 bis 8 Ideen                |
-| 2. Auswahl       | du              | „Entwurf anfordern“ anklicken, Hinweise ergänzen, Issue absenden    |
-| 3. Entwurf       | Claude          | Pull Request mit `status: draft`, dazu eine Vorschau von Cloudflare |
-| 4. Überarbeitung | du              | Hören, werten, prüfen, `TODO` erledigen                             |
-| 5. Freigabe      | du              | `status: published` und `publishedAt` setzen, mergen                |
+| Schritt          | Wer             | Was passiert                                                         |
+| ---------------- | --------------- | -------------------------------------------------------------------- |
+| 1. Vorschläge    | GitHub, montags | Ein Issue „Themenvorschläge KW xx“ mit 5 bis 8 Ideen                 |
+| 2. Auswahl       | du              | „Entwurf anfordern“ anklicken, Hinweise ergänzen, Issue absenden     |
+| 3. Entwurf       | Claude          | Pull Request mit `status: draft`, dazu eine Vorschau von Cloudflare  |
+| 4. Überarbeitung | du              | Hören, werten, prüfen, `TODO` erledigen                              |
+| 5. Freigabe      | du              | `status: published` und `publishedAt` setzen, mergen                 |
+| 6. Nostr, Social | du              | Lokal veröffentlichen und Texte erzeugen, siehe [nostr.md](nostr.md) |
 
 Regeln für die Texte stehen in [editorial-guidelines.md](editorial-guidelines.md), der Aufbau je
 Kategorie in [templates/](templates/).

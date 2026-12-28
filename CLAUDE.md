@@ -26,16 +26,17 @@ Der vollständige Plan steht in `PLAN.md`; bei Details gilt der Plan.
 
 ## Befehle
 
-| Befehl            | Zweck                                                                                    |
-| ----------------- | ---------------------------------------------------------------------------------------- |
-| `pnpm dev`        | Entwicklungsserver, http://localhost:4321/blog/                                          |
-| `pnpm build`      | Statischer Build nach `dist/`, nur veröffentlichte Artikel                               |
-| `pnpm preview`    | Gebauten Stand lokal ansehen                                                             |
-| `pnpm verify`     | Format, ESLint, Artikel, Skript-Tests, `astro check`, Build, Build-Prüfung, Worker-Tests |
-| `pnpm research`   | Themenvorschläge im Terminal ansehen                                                     |
-| `pnpm format`     | Formatierung mit Prettier korrigieren                                                    |
-| `pnpm test:e2e`   | Smoke-Tests mit Playwright gegen `dist/` (läuft in CI)                                   |
-| `pnpm lighthouse` | Lighthouse CI gegen `dist/` (läuft in CI)                                                |
+| Befehl               | Zweck                                                                                    |
+| -------------------- | ---------------------------------------------------------------------------------------- |
+| `pnpm dev`           | Entwicklungsserver, http://localhost:4321/blog/                                          |
+| `pnpm build`         | Statischer Build nach `dist/`, nur veröffentlichte Artikel                               |
+| `pnpm preview`       | Gebauten Stand lokal ansehen                                                             |
+| `pnpm verify`        | Format, ESLint, Artikel, Skript-Tests, `astro check`, Build, Build-Prüfung, Worker-Tests |
+| `pnpm social <slug>` | Texte für Instagram und Nostr nach `social/` schreiben, postet nichts                    |
+| `pnpm research`      | Themenvorschläge im Terminal ansehen                                                     |
+| `pnpm format`        | Formatierung mit Prettier korrigieren                                                    |
+| `pnpm test:e2e`      | Smoke-Tests mit Playwright gegen `dist/` (läuft in CI)                                   |
+| `pnpm lighthouse`    | Lighthouse CI gegen `dist/` (läuft in CI)                                                |
 
 ## Technik
 
@@ -73,6 +74,8 @@ Der vollständige Plan steht in `PLAN.md`; bei Details gilt der Plan.
   mit Claude nur Leserechte. Schreibrechte bekommt nur der zweite Job ohne KI, das so lassen.
 - **Artikelprüfung:** `scripts/check-articles.ts` (kein `TODO` in `published`, kein Code, kein HTML). Neue
   MDX-Komponenten auch dort eintragen.
+- **Nostr:** `scripts/nostr-*.ts` laufen nur lokal und nur durch Christian, nie in CI. Signiert wird in seiner
+  Signer-App (NIP-46). Kein nsec in Dateien, Variablen oder Eingaben. Anleitung: `docs/nostr.md`.
 - **Rechtsseiten:** Impressum und Datenschutz liegen in der App (`/imprint`, `/privacy`, nur Englisch) und
   gelten auch für den Blog. Der Footer verlinkt dorthin. Verarbeitet der Blog neue Daten (Dienste,
   Speicher, Einbettungen), Christian darauf hinweisen, damit die Datenschutzerklärung angepasst wird.
