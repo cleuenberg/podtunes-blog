@@ -60,10 +60,44 @@ function toTrack(episode: PiEpisode, feedHasValue: boolean): Track | undefined {
   };
 }
 
-/** Album order: episode numbers if the feed has them, otherwise oldest first. */
-function albumOrder(a: PiEpisode, b: PiEpisode): number {
-  if (a.episode != null && b.episode != null) return a.episode - b.episode;
-  return (a.datePublished ?? 0) - (b.datePublished ?? 0);
+/** Track numbers from a release's RSS, by item guid. */
+async function trackNumbersFromFeed(url: string): Promise<Map<string, number>> {
+  const numbers = new Map<string, number>();
+  const xml = await fetchFeed(url);
+  for (const item of xml?.split(/<item[\s>]/).slice(1) ?? []) {
+    const guid = xmlText(item.match(/<guid[^>]*>([\s\S]*?)<\/guid>/)?.[1]);
+    const number = item.match(
+      /<(?:podcast|itunes):episode(?:\s[^>]*)?>\s*(\d+)/,
+    )?.[1];
+    if (guid && number) numbers.set(guid, Number(number));
+  }
+  return numbers;
+}
+
+/**
+ * Album order: by track number. The Podcast Index lacks the numbers for some
+ * releases although the feed has them, so the feed is asked next. Only without
+ * a number for every track are they sorted by date, oldest first.
+ */
+async function inAlbumOrder(
+  episodes: PiEpisode[],
+  feedUrl?: string,
+): Promise<PiEpisode[]> {
+  const byNumber = (numberOf: (episode: PiEpisode) => number | undefined) =>
+    episodes.every((episode) => numberOf(episode) !== undefined)
+      ? episodes.toSorted((a, b) => numberOf(a)! - numberOf(b)!)
+      : undefined;
+
+  const fromIndex = byNumber((episode) => episode.episode ?? undefined);
+  if (fromIndex) return fromIndex;
+  if (feedUrl && episodes.length > 1) {
+    const numbers = await trackNumbersFromFeed(feedUrl);
+    const fromFeed = byNumber((episode) => numbers.get(episode.guid ?? ''));
+    if (fromFeed) return fromFeed;
+  }
+  return episodes.toSorted(
+    (a, b) => (a.datePublished ?? 0) - (b.datePublished ?? 0),
+  );
 }
 
 const releases = new Map<string, Promise<Release | undefined>>();
@@ -103,8 +137,8 @@ async function loadRelease(feedGuid: string): Promise<Release | undefined> {
     );
     return undefined;
   }
-  const tracks = (episodesResponse?.items ?? [])
-    .toSorted(albumOrder)
+  const episodes = await inAlbumOrder(episodesResponse?.items ?? [], feed.url);
+  const tracks = episodes
     .map((episode) => toTrack(episode, feedHasValue))
     .filter((track): track is Track => !!track);
   return {
