@@ -37,8 +37,8 @@ pnpm dev
 GUIDs findest du auf podcastindex.org oder im Feed. „Open in podtunes“ und „Boost“ führen auf die
 passende Seite der App. Für echte Daten braucht der Build `PODCAST_INDEX_KEY` und
 `PODCAST_INDEX_SECRET` in der `.env`. Ohne sie und bei unbekannten Feeds erscheint eine einfache
-Karte mit Link, und der Build meldet eine Warnung. Ein Beispiel steht in
-`src/content/posts/music-embeds-example.mdx`.
+Karte mit Link, und der Build meldet eine Warnung. Beispiele stehen in
+`src/content/posts/podtunes-2026-demuted.mdx` (Track und Album).
 
 ## Status
 
